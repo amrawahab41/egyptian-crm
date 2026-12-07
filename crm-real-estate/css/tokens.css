@@ -1,0 +1,27 @@
+:root {
+  --red-50:#fef2f3; --red-100:#fde2e4; --red-200:#fcc5c9; --red-300:#f99ca3;
+  --red-400:#f46b75; --red-500:#e83a47; --red-600:#D7263D; --red-700:#b81d32;
+  --red-800:#991a2c; --red-900:#7f1726;
+  --primary: var(--red-600);
+  --bg: #ffffff; --bg-2:#f5f5f7; --bg-3:#ececef;
+  --surface:#ffffff; --surface-2:#fafafa;
+  --text:#1a1a1a; --text-2:#4a4a4a; --text-3:#7a7a7a; --text-inv:#ffffff;
+  --border:#e5e5e5; --border-2:#d0d0d0;
+  --success:#16a34a; --warning:#d97706; --danger:#dc2626; --info:#2563eb;
+  --shadow:0 1px 3px rgba(0,0,0,.08); --shadow-2:0 4px 12px rgba(0,0,0,.12);
+  --radius:8px; --radius-lg:12px;
+  --font-ar:'Cairo','Tajawal',sans-serif; --font-en:'Inter',sans-serif;
+  --sidebar-w:260px; --topbar-h:56px;
+}
+[data-theme="dark"] {
+  --bg:#0f1115; --bg-2:#161922; --bg-3:#1e2230;
+  --surface:#161922; --surface-2:#1e2230;
+  --text:#e6e6e6; --text-2:#b0b0b0; --text-3:#808080;
+  --border:#2a2e3a; --border-2:#3a3e4a;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; }
+body { font-family:var(--font-ar); background:var(--bg); color:var(--text); font-size:14px; line-height:1.5; }
+a { color:var(--primary); text-decoration:none; }
+button { font-family:inherit; }
+input,select,textarea { font-family:inherit; font-size:14px; }

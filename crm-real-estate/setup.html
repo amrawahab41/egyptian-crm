@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup — Egyptian Real-Estate CRM</title>
+<style>
+  body { font-family: 'Cairo','Tajawal','Inter',sans-serif; margin:0; background:#f5f5f7; color:#1a1a1a; padding:24px; }
+  .card { background:#fff; border-radius:12px; padding:20px; max-width:720px; margin:0 auto 16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  h1 { color:#D7263D; }
+  label { display:block; margin:8px 0 4px; font-weight:600; }
+  input, select { width:100%; padding:8px; border:1px solid #ddd; border-radius:8px; }
+  button { background:#D7263D; color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; margin-top:12px; }
+  .note { background:#fff3cd; padding:12px; border-radius:8px; margin:12px 0; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>إعداد النظام</h1>
+  <div class="note">⚠️ RBAC داخل المتصفح = "Simulation of Governance" وليس أمناً حقيقياً. الأمان الفعلي = مشاركة Google Sheet لمستخدمين محددين فقط. ES Modules و OAuth لا يعملان من file:// — استخدم python -m http.server.</div>
+  <label>الوضع</label>
+  <select id="mode"><option value="demo">Demo (IndexedDB + Seed)</option><option value="local">Local-only</option><option value="sheets">Sheets-Sync</option></select>
+  <label>الحجم (Scale Profile)</label>
+  <select id="scale"><option value="1k">1,000</option><option value="10k" selected>10,000 (افتراضي)</option><option value="50k">50,000</option></select>
+  <label>Seed</label>
+  <input id="seed" type="number" value="20261207">
+  <label>Google Client ID (للـ Sheets-Sync)</label>
+  <input id="clientId" placeholder="xxxx.apps.googleusercontent.com">
+  <label>Spreadsheet ID</label>
+  <input id="spreadsheetId" placeholder="1abc...">
+  <button id="save">حفظ الإعدادات</button>
+  <button id="seedBtn" style="background:#16a34a">🌱 توليد البيانات (Seed)</button>
+  <div id="progress" style="margin-top:12px"></div>
+  <p id="msg"></p>
+</div>
+<script type="module">
+  import { settings, updateSettings } from './js/core/config.js';
+  document.getElementById('mode').value = settings.mode;
+  document.getElementById('scale').value = settings.scale;
+  document.getElementById('seed').value = settings.seed;
+  document.getElementById('clientId').value = settings.googleClientId || '';
+  document.getElementById('spreadsheetId').value = settings.spreadsheetId || '';
+  document.getElementById('save').addEventListener('click', () => {
+    updateSettings({
+      mode: document.getElementById('mode').value,
+      scale: document.getElementById('scale').value,
+      seed: Number(document.getElementById('seed').value),
+      googleClientId: document.getElementById('clientId').value,
+      spreadsheetId: document.getElementById('spreadsheetId').value,
+    });
+    document.getElementById('msg').textContent = 'تم الحفظ. عد للصفحة الرئيسية.';
+  });
+  document.getElementById('seedBtn').addEventListener('click', async () => {
+    const { generateSeed } = await import('./js/seed/seed-worker.js');
+    const prog = document.getElementById('progress');
+    prog.textContent = 'جاري التوليد...';
+    const t0 = performance.now();
+    try {
+      const res = await generateSeed({
+        scale: document.getElementById('scale').value,
+        seed: Number(document.getElementById('seed').value),
+        onProgress: (pct,msg) => { prog.textContent = Math.round(pct)+'% — '+msg; }
+      });
+      const dt = ((performance.now()-t0)/1000).toFixed(1);
+      prog.textContent = 'تم: '+JSON.stringify(res)+' في '+dt+'s';
+    } catch (e) { prog.textContent = 'خطأ: '+e.message; console.error(e); }
+  });
+</script>
+</body>
+</html>

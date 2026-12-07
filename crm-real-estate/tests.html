@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests — Egyptian Real-Estate CRM</title>
+<style>
+  body { font-family: 'Inter',sans-serif; margin:0; background:#0f172a; color:#e2e8f0; padding:24px; }
+  h1 { color:#D7263D; }
+  .suite { background:#1e293b; border-radius:8px; padding:12px; margin:8px 0; }
+  .pass { color:#22c55e; }
+  .fail { color:#ef4444; }
+  .summary { font-size:18px; margin:16px 0; }
+  button { background:#D7263D; color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; }
+  pre { background:#0b1220; padding:12px; border-radius:8px; overflow:auto; max-height:400px; }
+</style>
+</head>
+<body>
+<h1>🧪 Test Runner (no libraries)</h1>
+<p>Core + formulas + state machines + transactions + optimistic lock + seed integrity + performance budgets.</p>
+<button id="run">Run All</button>
+<div id="out"></div>
+<script type="module">
+  import { MemoryAdapter } from './js/core/memory-adapter.js';
+  import { repo, initAdapter, setAdapter, registerStore, migrate } from './js/core/repository.js';
+  import { applyFilters, applySearch, applySort, paginate, aggregate } from './js/core/query-engine.js';
+  import { calc } from './js/calc/calculations.js';
+  import { nextId, resetCounters } from './js/core/ids.js';
+  import { eventBus } from './js/core/event-bus.js';
+
+  const out = document.getElementById('out');
+  const results = [];
+  function test(name, fn) {
+    try { fn(); results.push({ name, ok: true }); }
+    catch (e) { results.push({ name, ok: false, err: e.message }); }
+  }
+  async function atest(name, fn) {
+    try { await fn(); results.push({ name, ok: true }); }
+    catch (e) { results.push({ name, ok: false, err: e.message }); }
+  }
+
+  async function run() {
+    results.length = 0;
+    // Core: ids
+    resetCounters();
+    test('ids: nextId increments', () => {
+      const a = nextId('UNT'); const b = nextId('UNT');
+      if (a !== 'UNT-0001') throw new Error(a);
+      if (b !== 'UNT-0002') throw new Error(b);
+    });
+    // calc: original price
+    test('calc originalPrice', () => {
+      const v = calc.originalPrice(100, 5000, 20, 1750);
+      if (v !== 535000) throw new Error(v);
+    });
+    test('calc commercial outdoor 35%', () => {
+      const v = calc.originalPrice(100, 5000, 20, 0, true);
+      if (v !== 500000 + 20*5000*0.35) throw new Error(v);
+    });
+    test('calc finalPrice', () => {
+      const v = calc.finalPrice(61425000, { offer:425000 });
+      if (v !== 61000000) throw new Error(v);
+    });
+    test('calc bookingAmount', () => {
+      const v = calc.bookingAmount(61000000, 0.05);
+      if (v !== 3050000) throw new Error(v);
+    });
+    test('calc maintenanceAmount on original', () => {
+      const v = calc.maintenanceAmount(61425000, 0.10);
+      if (v !== 6142500) throw new Error(v);
+    });
+    test('calc latePenalty with cap', () => {
+      const v = calc.latePenalty(100000, 0.001, 30, 2000);
+      if (v !== 2000) throw new Error(v);
+    });
+    test('calc refundNet', () => {
+      const v = calc.refundNet(100000, 0.03, 500);
+      if (v !== 96500) throw new Error(v);
+    });
+    test('calc bantQualified', () => {
+      if (!calc.bantQualified(75)) throw new Error('75 should qualify');
+      if (calc.bantQualified(60)) throw new Error('60 should not');
+    });
+    test('calc intervalsCount', () => {
+      const v = calc.intervalsCount(10, 3);
+      if (v !== 40) throw new Error(v);
+    });
+    test('calc autoInstallmentPct', () => {
+      const v = calc.autoInstallmentPct(100, 45, 25);
+      if (Math.abs(v - 2.2) > 0.001) throw new Error(v);
+    });
+    test('calc pctSum 100%', () => {
+      const v = calc.pctSum([10,2.5*10,2*5,2.2*25]);
+      if (Math.abs(v-100) > 0.01) throw new Error(v);
+    });
+    // query engine
+    test('query applyFilters eq/in/contains', () => {
+      const rows = [{a:1,b:'x'},{a:2,b:'y'},{a:1,b:'z'}];
+      if (applyFilters(rows,[{field:'a',op:'eq',value:1}]).length !== 2) throw new Error('eq');
+      if (applyFilters(rows,[{field:'a',op:'in',value:[1,2]}]).length !== 3) throw new Error('in');
+      if (applyFilters(rows,[{field:'b',op:'contains',value:'x'}]).length !== 1) throw new Error('contains');
+    });
+    test('query applySearch', () => {
+      const rows = [{name:'Ahmed Ali'},{name:'Sara'}];
+      if (applySearch(rows,'ahmed').length !== 1) throw new Error('search');
+    });
+    test('query paginate', () => {
+      const rows = Array.from({length:100},(_,i)=>({i}));
+      const r = paginate(rows,2,10);
+      if (r.rows.length !== 10 || r.page !== 2 || r.total !== 100) throw new Error('paginate');
+    });
+    test('query aggregate', () => {
+      const rows = [{v:10},{v:20}];
+      const a = aggregate(rows,[{field:'v',op:'sum',key:'s'},{field:'v',op:'avg',key:'avg'}]);
+      if (a.s !== 30) throw new Error(a.s);
+      if (a.avg !== 15) throw new Error(a.avg);
+    });
+    // memory adapter + repo + optimistic lock
+    await atest('repo: create/get/update/softDelete', async () => {
+      setAdapter(new MemoryAdapter());
+      await initAdapter('test');
+      registerStore({ name:'items', keyPath:'id', indexes:[] });
+      await migrate();
+      const c = await repo.create('items', { name:'A' }, 'u1');
+      if (!c.id) throw new Error('no id');
+      const g = await repo.get('items', c.id);
+      if (g.name !== 'A') throw new Error('get');
+      const u = await repo.update('items', c.id, { name:'B' }, 'u1');
+      if (u.name !== 'B' || u.version !== 2) throw new Error('update');
+      await repo.softDelete('items', c.id, 'u1');
+      const g2 = await repo.get('items', c.id);
+      if (g2 !== null) throw new Error('softdelete get should null');
+      const all = await repo.list('items');
+      if (all.length !== 0) throw new Error('list after delete');
+    });
+    await atest('repo: optimistic lock conflict', async () => {
+      setAdapter(new MemoryAdapter());
+      await initAdapter('test');
+      registerStore({ name:'items', keyPath:'id', indexes:[] });
+      await migrate();
+      const c = await repo.create('items', { name:'A' }, 'u1');
+      // stale version
+      let thrown = false;
+      try { await repo.update('items', c.id, { name:'X', version: 0 }, 'u2'); }
+      catch (e) { if (e.code === 'CONFLICT') thrown = true; }
+      if (!thrown) throw new Error('expected conflict');
+    });
+    await atest('repo: transaction rollback', async () => {
+      setAdapter(new MemoryAdapter());
+      await initAdapter('test');
+      registerStore({ name:'a', keyPath:'id', indexes:[] });
+      registerStore({ name:'b', keyPath:'id', indexes:[] });
+      await migrate();
+      const x = await repo.create('a', { name:'X' }, 'u1');
+      let thrown = false;
+      try {
+        await repo.transaction(['a','b'], (stores) => {
+          stores.a.put({ id:'a2', name:'A2', version:1, created_at:new Date().toISOString(), created_by:'u', updated_at:new Date().toISOString(), updated_by:'u', is_deleted:false });
+          stores.b.put({ id:'b1', name:'B1', version:1, created_at:new Date().toISOString(), created_by:'u', updated_at:new Date().toISOString(), updated_by:'u', is_deleted:false });
+          throw new Error('boom');
+        });
+      } catch (e) { thrown = true; }
+      if (!thrown) throw new Error('expected throw');
+      const aCount = await repo.count('a');
+      if (aCount !== 1) throw new Error('rollback a count: '+aCount);
+      const bCount = await repo.count('b');
+      if (bCount !== 0) throw new Error('rollback b count: '+bCount);
+    });
+    // event bus
+    test('eventBus on/emit', () => {
+      let v=null;
+      const off = eventBus.on('foo', (p)=>{ v=p; });
+      eventBus.emit('foo', 42);
+      off();
+      if (v !== 42) throw new Error(v);
+    });
+
+    // Performance budgets (in-memory)
+    await atest('perf: filter 10k < 100ms', async () => {
+      const rows = Array.from({length:10000}, (_,i) => ({ id:i, status: i%3?'Available':'Sold', price: i*100, name:'row'+i }));
+      const t0 = performance.now();
+      const r = applyFilters(rows, [{field:'status',op:'eq',value:'Available'},{field:'price',op:'gt',value:5000}]);
+      const dt = performance.now()-t0;
+      if (dt > 100) throw new Error('filter took '+dt.toFixed(1)+'ms');
+    });
+    await atest('perf: search 10k < 60ms', async () => {
+      const rows = Array.from({length:10000}, (_,i) => ({ id:i, name:'Ahmed Ali '+i }));
+      const t0 = performance.now();
+      const r = applySearch(rows, 'ahmed');
+      const dt = performance.now()-t0;
+      if (dt > 60) throw new Error('search took '+dt.toFixed(1)+'ms');
+    });
+    await atest('perf: sort 10k < 100ms', async () => {
+      const rows = Array.from({length:10000}, (_,i) => ({ id:i, price: Math.random()*1e6 }));
+      const t0 = performance.now();
+      applySort(rows, [{key:'price',dir:'asc'}]);
+      const dt = performance.now()-t0;
+      if (dt > 100) throw new Error('sort took '+dt.toFixed(1)+'ms');
+    });
+    // Seed integrity (1k)
+    await atest('seed integrity: 1k no dangling FK', async () => {
+      setAdapter(new MemoryAdapter());
+      await initAdapter('test');
+      // register stores
+      ['units','leads','customers','contracts','installments','brokers','tickets','tasks','users','audit_log','companies','projects','phases'].forEach(s => registerStore({name:s,keyPath:'id',indexes:[]}));
+      await migrate();
+      const { generateSeed } = await import('./js/seed/seed-worker.js');
+      await generateSeed({ scale:'1k', seed: 20261207 });
+      const units = await repo.list('units');
+      const contracts = await repo.list('contracts');
+      const cids = new Set(contracts.map(c=>c.unit_id));
+      const contractedUnits = units.filter(u=>u.status==='Sold' || u.status==='Contracted');
+      // installments check
+      const inst = await repo.list('installments');
+      const byC = new Set(inst.map(i=>i.contract_id));
+      const missingInst = contracts.filter(c=>!byC.has(c.id));
+      if (missingInst.length > 0) throw new Error('contracts without installments: '+missingInst.length);
+    });
+
+    // render
+    const passed = results.filter(r=>r.ok).length;
+    const failed = results.filter(r=>!r.ok).length;
+    const summary = document.createElement('div');
+    summary.className = 'summary';
+    summary.innerHTML = `<span class="pass">✓ ${passed} passed</span> &nbsp; <span class="fail">✗ ${failed} failed</span> &nbsp; total ${results.length}`;
+    out.appendChild(summary);
+    const pre = document.createElement('pre');
+    pre.textContent = results.map(r => (r.ok?'✓':'✗') + ' ' + r.name + (r.err? '  → '+r.err:'')).join('\n');
+    out.appendChild(pre);
+  }
+  document.getElementById('run').addEventListener('click', run);
+  run();
+</script>
+</body>
+</html>

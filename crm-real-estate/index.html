@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egyptian Real-Estate CRM</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/rtl.css">
+<link rel="stylesheet" href="css/print.css">
+<style>
+  .sidebar .group-title { cursor:pointer; }
+  .topbar .search { width:260px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:8px">
+      <span style="font-size:20px;color:var(--primary)">🏢</span>
+      <span style="font-weight:700;color:var(--primary)">CRM عقاري</span>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn" id="menuBtn">☰</button>
+      <span class="title" id="pageTitle">الرئيسية</span>
+      <span class="screen-badge" id="screenBadge"></span>
+      <div class="spacer"></div>
+      <input class="search topbar-search" id="globalSearch" placeholder="بحث عام (Ctrl+K)" style="width:220px;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius)">
+      <button class="icon-btn" id="themeBtn">🌙</button>
+      <button class="icon-btn" id="dirBtn">LTR</button>
+      <button class="icon-btn" id="roleBtn">👤</button>
+    </div>
+    <div class="content">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div id="app"></div>
+    </div>
+  </div>
+</div>
+<nav class="mobile-bottom-nav">
+  <a href="#/">🏠</a>
+  <a href="#/modules">📦</a>
+  <a href="#/settings">⚙️</a>
+</nav>
+<script type="module">
+  import { settings, updateSettings } from './js/core/config.js';
+  import { setLang, currentLang } from './js/core/i18n.js';
+  import { router } from './js/core/router.js';
+  import { initAdapter, migrate, registerStore } from './js/core/repository.js';
+  import { schemaRegistry } from './js/engine/schema-registry.js';
+  import './js/core/rbac-matrix.js';
+  import m01 from './modules/m01-company-project.js';
+  import m02 from './modules/m02-unit-inventory.js';
+  import m03 from './modules/m03-fees-settlements.js';
+  import m04 from './modules/m04-payment-plans.js';
+  import m05 from './modules/m05-campaigns-auction.js';
+  import m06 from './modules/m06-call-center.js';
+  import m07 from './modules/m07-leads.js';
+  import m08 from './modules/m08-customer.js';
+  import m09 from './modules/m09-eoi.js';
+  import m10 from './modules/m10-hold.js';
+  import m11 from './modules/m11-booking.js';
+  import m12 from './modules/m12-reservation.js';
+  import m13 from './modules/m13-contract.js';
+  import m14 from './modules/m14-cancellation.js';
+  import m15 from './modules/m15-termination.js';
+  import m16 from './modules/m16-ownership-transfer.js';
+  import m17 from './modules/m17-relocation.js';
+  import m18 from './modules/m18-upgrade.js';
+  import m19 from './modules/m19-downgrade.js';
+  import m20 from './modules/m20-consolidation.js';
+  import m21 from './modules/m21-reinstatement.js';
+  import m22 from './modules/m22-broker.js';
+  import m23 from './modules/m23-sales-commission.js';
+  import m24 from './modules/m24-leasing.js';
+  import m25 from './modules/m25-tickets.js';
+  import m26 from './modules/m26-mobile-sales.js';
+  import m27 from './modules/m27-mobile-customer.js';
+  import m28 from './modules/m28-settings-governance.js';
+  import m29 from './modules/m29-broker-portal.js';
+  import { loginDemo, getCurrentUser } from './js/core/auth.js';
+  import { eventBus } from './js/core/event-bus.js';
+  import { toast } from './js/ui/ui-components.js';
+  import { renderOverview } from './pages/overview.js';
+  import { renderQC } from './pages/qc-report.js';
+  import { renderTraceability } from './pages/traceability.js';
+  import { renderListScreen } from './js/engine/list-engine.js';
+  import { renderFormScreen } from './js/engine/form-engine.js';
+  import { renderDetailScreen } from './js/engine/detail-engine.js';
+
+  const app = document.getElementById('app');
+  const nav = document.getElementById('nav');
+  const sidebar = document.getElementById('sidebar');
+
+  const GROUPS = [
+    { title:'الإعداد والتأسيس', items:[{code:'M01',label:'الشركة والمشروع',route:'/m01'}] },
+    { title:'المخزون والعملاء', items:[{code:'M02',label:'المخزون والوحدات',route:'/m02'},{code:'M07',label:'الليدات',route:'/m07'},{code:'M08',label:'العملاء',route:'/m08'}] },
+    { title:'دورة البيع', items:[{code:'M09',label:'EOI',route:'/m09'},{code:'M10',label:'Hold',route:'/m10'},{code:'M11',label:'Booking',route:'/m11'},{code:'M12',label:'Reservation',route:'/m12'},{code:'M13',label:'Contract',route:'/m13'}] },
+    { title:'العقود وما بعد البيع', items:[{code:'M14',label:'Cancellation',route:'/m14'},{code:'M15',label:'Termination',route:'/m15'},{code:'M16',label:'Ownership Transfer',route:'/m16'}] },
+    { title:'الوسطاء والعمولات', items:[{code:'M22',label:'Brokers',route:'/m22'},{code:'M23',label:'Sales Commission',route:'/m23'}] },
+    { title:'الخدمات', items:[{code:'M24',label:'Leasing',route:'/m24'},{code:'M25',label:'Tickets',route:'/m25'}] },
+    { title:'التطبيقات والبوابات', items:[{code:'M26',label:'Mobile Sales',route:'/m26'},{code:'M27',label:'Mobile Customer',route:'/m27'},{code:'M29',label:'Broker Portal',route:'/m29'}] },
+    { title:'الحوكمة والتقارير', items:[{code:'M28',label:'Settings',route:'/m28'},{code:'OV',label:'Overview',route:'/overview'},{code:'QC',label:'QC-Report',route:'/qc'},{code:'TR',label:'Traceability',route:'/trace'}] },
+  ];
+
+  function renderNav() {
+    nav.innerHTML = '';
+    GROUPS.forEach(g => {
+      const grp = document.createElement('div'); grp.className='group';
+      const title = document.createElement('div'); title.className='group-title'; title.textContent = g.title;
+      title.addEventListener('click', () => grp.classList.toggle('collapsed'));
+      grp.appendChild(title);
+      g.items.forEach(it => {
+        const a = document.createElement('a'); a.className='item'; a.href='#'+it.route;
+        a.innerHTML = '<span class="label">'+it.label+'</span>';
+        grp.appendChild(a);
+      });
+      nav.appendChild(grp);
+    });
+  }
+
+  async function boot() {
+    document.documentElement.lang = settings.lang;
+    document.documentElement.dir = settings.dir;
+    document.documentElement.setAttribute('data-theme', settings.theme);
+    await initAdapter('demo');
+    const coreStores = ['companies','projects','phases','units','leads','customers','contracts','audit_log','users','roles','tasks','settings','installments','brokers','tickets'];
+    coreStores.forEach(s => registerStore({ name: s, keyPath:'id', indexes:[{name:'status',keyPath:'status'},{name:'created_at',keyPath:'created_at'}] }));
+    await migrate();
+    [m01,m02,m03,m04,m05,m06,m07,m08,m09,m10,m11,m12,m13,m14,m15,m16,m17,m18,m19,m20,m21,m22,m23,m24,m25,m26,m27,m28,m29].forEach(m => schemaRegistry.register(m));
+    await loginDemo('Admin');
+
+    renderNav();
+
+    // theme toggle
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      updateSettings({ theme: t });
+    });
+    document.getElementById('dirBtn').addEventListener('click', () => {
+      const d = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl';
+      document.documentElement.dir = d;
+      updateSettings({ dir: d });
+      document.getElementById('dirBtn').textContent = d === 'rtl' ? 'LTR' : 'RTL';
+    });
+    document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+
+    // Ctrl+K
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey||e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('globalSearch').focus(); }
+    });
+
+    router.register('/', () => {
+      document.getElementById('pageTitle').textContent = 'لوحة التحكم';
+      document.getElementById('screenBadge').textContent = '';
+      renderOverview(app);
+    });
+    router.register('/overview', () => { document.getElementById('pageTitle').textContent='نظرة عامة'; app.innerHTML='<div class="card"><h2>Overview</h2><p>Phase 3 will populate.</p></div>'; });
+    router.register('/qc', () => { document.getElementById('pageTitle').textContent='QC-Report'; renderQC(app); });
+    router.register('/trace', () => { document.getElementById('pageTitle').textContent='Traceability'; renderTraceability(app); });
+    router.register('/settings', () => { app.innerHTML='<div class="card"><h2>Settings</h2><p>Phase 8/9.</p></div>'; });
+    ['m01','m02','m03','m04','m05','m06','m07','m08','m09','m10','m11','m12','m13','m14','m15','m16','m17','m18','m19','m20','m21','m22','m23','m24','m25','m26','m27','m28','m29'].forEach(m => {
+      const code = m.toUpperCase();
+      const mod = schemaRegistry.get(code);
+      if (!mod) return;
+      router.register('/'+m, () => {
+        document.getElementById('pageTitle').textContent = mod.code+' — '+mod.entity;
+        document.getElementById('screenBadge').textContent = mod.code+'-List';
+        renderListScreen(app, mod, { onRowClick: (row) => router.navigate('/'+m+'/'+row.id) });
+      });
+      router.register('/'+m+'/new', () => {
+        document.getElementById('pageTitle').textContent = mod.code+' — New';
+        document.getElementById('screenBadge').textContent = mod.code+'-Form';
+        renderFormScreen(app, mod, null, { onSave: () => router.navigate('/'+m) });
+      });
+      router.register('/'+m+'/:id', (p) => {
+        document.getElementById('pageTitle').textContent = mod.code+' — Detail';
+        document.getElementById('screenBadge').textContent = mod.code+'-Detail';
+        renderDetailScreen(app, mod, p.id);
+      });
+    });
+    router.register('/m07/routing', () => {
+      document.getElementById('pageTitle').textContent = 'M07 — Lead Routing';
+      document.getElementById('screenBadge').textContent = 'S07-Routing';
+      app.innerHTML = '<div class="card"><h2>Lead Routing</h2><p>Hybrid Largest Remainder + Open Race, Round-Robin/Weighted/Skill/Geo/Broker path, 40 open-lead cap, SLA, auto-pull. Phase 7.</p></div>';
+    });
+    router.register('/m22/contract', () => {
+      document.getElementById('pageTitle').textContent = 'M22 — Broker Contract (BC-162)';
+      document.getElementById('screenBadge').textContent = 'S22-Contract';
+      app.innerHTML = '<div class="card"><h2>Broker Contract BC-162</h2><p>Tiered commission (BC-162), booster, claims automation. Phase 7.</p></div>';
+    });
+    router.start();
+  }
+  boot().catch(e => { app.innerHTML = '<pre style="color:red">'+e.stack+'</pre>'; });
+</script>
+</body>
+</html>

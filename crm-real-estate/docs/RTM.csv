@@ -1,0 +1,667 @@
+ReqID,Module,Requirement,Status,Screen,Coverage
+REQ-1-001,1,"Create Parent Company with legal/financial data: Commercial Registration (CR), Tax ID, Capital, Address.",مغطّى جزئياً,S01-List ↗,⚠️ Partial
+REQ-1-002,1,"Subsidiary Companies (multiple, with their own legal/financial data)",مغطّى جزئياً,S01-List ↗,⚠️ Partial
+REQ-1-003,1,"Manage Shareholder, including personal data, bank details, ownership %, validation to 100%.",مغطّى جزئياً,S01-List ↗,⚙️ Customization
+REQ-1-004,1,"Manage Project Creation & Management, including Name AR/EN, Type, Developer, Start Date, Location, Land No., Sequence, Dept.",مغطّى بالكامل,S01-List ↗,✅ Covered
+REQ-1-005,1,Configurable mandatory fields / field visibility per role,مغطّى جزئياً,S01-List ↗,⚠️ Partial
+REQ-1-006,1,"Export to Finance (project-specific accounts: income, bank, expense, Accounts Receivable / Accounts Payable (AR/AP), accruals, Work in Progress (WIP), unit creditors, liabilities, journals)",مغطّى جزئياً,S01-List ↗,⚠️ Partial
+REQ-1-007,1,Project → Inventory Link,مغطّى بالكامل,S01-List ↗,✅ Covered
+REQ-1-008,1,Project → Leasing Link,مغطّى بالكامل,S01-List ↗,✅ Covered
+REQ-1-009,1,"Project → Sales Modules (Expression of Interest (EOI), Hold, Booking, Reservation, Contract)",مغطّى بالكامل,S01-List ↗,✅ Covered
+REQ-1-010,1,"Report: Company Structure Report (parent + subs), Project Portfolio Report, Shareholder Register.",مغطّى جزئياً,S01-List ↗,⚠️ Partial
+REQ-1-011,1,"Automation: auto timestamps, % ownership validation, role-based mandatory fields.",مغطّى جزئياً,S01-List ↗,⚠️ Partial
+REQ-1-012,1,"Integration with ERP system (MS Dynamics, Oracle, SAP, etc.) for master data sync.",مغطّى جزئياً,S01-List ↗,🔗 Integration
+REQ-1-013,1,"Manage Phase Creation & Management, including Phase Name, Start/End Date, Expression of Interest (EOI) Limit, Expression of Interest (EOI) Start Day, Expression of Interest (EOI) Close Date, Allow Expression of Interest (EOI) Limit Update.",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-014,1,"Subsidiary Level inside Project (Subsidiary Name, linked to Phase/Building hierarchy: Project → Phase → Subsidiary → Building → Unit)",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-015,1,Generate Real Estate Project Wizard (select Phases → generate Buildings & Units automatically with unique codes),جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-016,1,"Parking & Clubhouse Limits Enforcement per Unit (parking_min / parking_max / parking_price / parking_mandatory, clubhouse_min / clubhouse_max / clubhouse_price / clubhouse_mandatory)",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-017,1,"Project Financial Accounts Mapping (income_account_id, bank_account_id, expense_account_id, unit_return_account_id, cancellation revenue account) with Setup Completeness Check.",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-018,1,"Single Approver for Capital / Shareholder Changes with Effective Date (Adjust Date) — one approver only from AR or Treasury, historical periods frozen.",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-019,1,"From-Date-To-Date Historical Lock for Shareholder Percentages (old periods frozen, new percentages apply from Adjust Date / Effective Date only)",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-020,1,"Role & Permission Access Control (RPAC) Dynamic Field Control (field visibility: visible / hidden / mandatory / read-only by role, project and transaction status)",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-021,1,General Ledger (GL) Posting Gate & Missing-Fee Popup (General Ledger (GL) Posting blocked until 20 accounts + 4 journals approved; missing Upgrade/Downgrade fee triggers popup with 0 or enter value),جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-1-022,1,"Geofence & Field Allocation Setup inside Project Screen (Geofence, Storage, Club House, Parking, Maintenance_Default_Pct) without stopping general work.",جديد,S01-List ↗,جديد — لم يُقيَّم
+REQ-2-023,2,"Unique Unit Code, Project, Building, Type, Floor, Rooms, Features (Built-Up Area (BUA), Garden, Terrace, etc.)",مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-024,2,"Dynamic Unit Status (Available, Blocked, Reserved, Contracted, Sold, Termination, etc.) with detailed sub-status.",مغطّى جزئياً,S02-List ↗,✅ Standard (core lifecycle) + ⚙️ Customization (extra sub-status reasons)
+REQ-2-025,2,"Comprehensive Pricing (Original, Current, Cash, Unit by Years, Finishing, Basement, Penthouse, Parking, Clubhouse)",مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-026,2,"Management of Parking & Clubhouse (min/max per unit, price, classification)",مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-027,2,Bulk upload/download via Excel,مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-028,2,"Area updates (Indoor, Outdoor, Gross, etc.) with Current/Closing/Difference.",مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-029,2,Estimated Delivery Date (dynamic based on reservation OR fixed upload),مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-030,2,Business Analysis can block units for repricing & update Current Price.,مغطّى جزئياً,S02-List ↗,✅ Standard (block/unblock) + ⚙️ Customization (BA override)
+REQ-2-031,2,Unit Master Record (physical + descriptive attributes),مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-032,2,"Pricing Records (original/current, logs)",مغطّى جزئياً,S02-List ↗,✅ Standard (Current/Original) + ⚙️ Customization (multi-component pricing)
+REQ-2-033,2,Status Engine (unit lifecycle + reasons),مغطّى جزئياً,S02-List ↗,✅ Standard (core) + ⚙️ Customization (complex statuses)
+REQ-2-034,2,"Price Change Log (audit trail of old/new value, user, date)",مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-035,2,Area Update Log (audit trail of area changes),مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-036,2,"Export to Finance: Current/Closing Price, Closing Area, Value Difference, Parking/Clubhouse/Finishing, Maintenance, Notifications.",مغطّى جزئياً,S02-List ↗,⚙️ Customization + 🔗 Integration
+REQ-2-037,2,Workflow: Upload by Dev/Eng → Pricing set → Launch → Sales Block → Reservation → Contract → Termination/Repricing → Release,مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-038,2,Report: Unit Availability,مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-039,2,Report: Price Change History,مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-040,2,Report: Area Update,مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-041,2,Report: Delivery Schedule,مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-042,2,Report: Blocked Units,مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-043,2,Automation: Generate IDs,مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-044,2,Automation: Area Difference / Value Difference calculation,مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-045,2,Automation: Status transitions (e.g. Cancelled → Repriced),مغطّى جزئياً,S02-List ↗,✅ Standard (basic) + ⚙️ Customization (complex paths)
+REQ-2-046,2,Automation: Notifications (price/area/status changes to Finance/BA/etc.),مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-047,2,Price Lock on Hold,مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-048,2,"Linking: Projects, Leads, Reservations, Contracts, Leasing",مغطّى بالكامل,S02-List ↗,✅ Standard
+REQ-2-049,2,"Upgrade, Downgrade, Relocation, Reinstatement, Consolidation",مغطّى جزئياً,S02-List ↗,⚙️ Customization
+REQ-2-050,2,"Finance Integration (valuation, revenue recognition, cost adjustments)",مغطّى جزئياً,S02-List ↗,🔗 Integration
+REQ-2-051,2,Microsoft Dynamics Integration,مغطّى جزئياً,S02-List ↗,🔗 Integration
+REQ-2-052,2,"Unit Offer / Quotation Issuance for an Available Unit (official offer with price validity, area, payment summary)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-053,2,"Block for Sales Request (request to block a unit for Sales with reason, duration and approval)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-054,2,"Delivery Date Calculation Modes (dynamic from Reservation Date vs fixed uploaded date, with Year of Delivery)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-055,2,"Unit Launch Date & Release Control (unit_launch_date, last_release_director_id, Config_Complete gate before Available)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-056,2,"Offers, Promotions & Bulk Builder (filter units by project/building/floor/type/area/IDs, apply discount % or amount or Payment Plan, add Commission Booster for Sales/Brokers, auto activate/expire by dates)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-057,2,"Per-Unit Post-Cancellation Override (Unit_Level_PostCancel_Override, Drop Menu per unit: Available vs Blocked for Sales After Repricing, applied on cancel/reprice)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-058,2,Closing Area Lock Post-Contract (Closing_Area locked after contract; Current Area vs Closing Area protection for existing Hold/Booking/Reservation/Contract),جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-059,2,"Main/Sub-Status Unified Hierarchy (Main: Available/Hold/Booked/Reserved/Sold/Blocked; Sub: 8 reasons incl. Blocked for Sales, Relocation, Upgrade, Downgrade, Cancellation, Termination, Consolidation, Repricing)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-060,2,"UW Units inventory list (View: Import Units) columns: Project, Unit Code, Unit Type, Status Reason, Builtup Area, Unit Classification, Bathrooms, Bedrooms, Block, Block Reason, Block to Lead, Blocked On; Status Reason values: Available, Booked (72h initial booking), Reserved (reservation form), Contracted, Blocked / Blocked Board / Blocked from Cancellation / Blocked-Analysis, Un-Released, Temp Reserved, Pending Finance Confirm, Pending license issuance",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-061,2,"UW Unit Form — 5 sections: General (Unit Code *, Project *, Original Price, Unit Price 5..12 Yrs + with Parking, USD Unit Price 5..9 Yrs, Owner *, Validation Date From/To, Unit Type * dropdown: Building, Admin, Anchor, Lab, Laboratory, Retail/Bank-GFM, Clinic/Lab, Health & Beauty, Retail/Anchor Store, Car Show Room, F&B/Showroom, Villa A/B, Studio, Cafe, Apartment, Duplex, Penthouse, Bank, Clinic, Pharmacy, etc., Hold Request, Land Owner, Status Reason *, Blocked Date, Mirror, Max Parking Slots, Usage, Commercial? Yes/No, Delivery Date/Year/Month, Grace Period per Year, Release Date), Maintenance/Block & Delivery (Block Reason *, Blocked Type/By, Development, Zone, Ground/First/Second Floor Area, Payment Plan, Last Released Director, Block, Allowable Height), Annex (Master Plan Annex, Floor Plan Annex, Unit Layout Annex, Unit View, Unit Classification, Unit Category), Unit Specifications (City, Building, Bathrooms, Bedrooms, Phase, Floor, Arabic Floor, Zone Category, Plot Type, Parking Slot, Finishing Core & Shell / Fully Finished, Storage Slot, Storage Original Price), Area Specifications (Land Area *, Builtup Area *, Outdoor Area, Footprint, Covered Terrace Area, Penthouse Area, Roof Area, Basement Area, Total Area, Indoor Area, Indoor Price per Meter, Outdoor Price per Meter, Sellable Area w Porch, Net Area, Uncovered Terrace Area, Garage Area, Garden Area, Roof Pergola Area)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-062,2,"Single & Bulk inventory update: Single unit (not Contracted) — open record and edit Unit Type, Finishing, Builtup Area, Outdoor Area, Indoor/Outdoor Price per Meter, Original Price then Save; Bulk update or new project launch — filter project > EXPORT TO EXCEL (or Download Template for Import for new project created by developer), edit Status Reason (e.g., Blocked to Available clearing Block Reason) or areas/prices via Excel formulas (VLOOKUP/XLOOKUP), re-upload via IMPORT DATA (system updates existing units automatically without duplication)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-063,2,"Unit Offer report (Unit Offer Letter Size): Access — open Available unit > ... > Run Report > Unit Offer (Letter Size); Report Viewer parameter Payment Plan shows only plans linked to the unit with Active status; single or multi-select (Select All); export PDF/Excel/Word; PDF structure: project cover/graphics pages (from Marketing), Master Plan page + unit layout/dimensions page (e.g., ADMIN 51 M2 GD-AD-1-58, 4.35 × 8.45), one page per selected payment plan (plan name, unit code, Unit Price, Gross Area, Maintenance amount and %, installments table No/Installment/Date/Amount/Percentage % totaling 100.00%, maintenance table No/MAINTENANCE/Date/Amount/Percentage % totaling 10.00%)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-064,2,Calculation: Original Price = (Indoor Area × Indoor Price/m²) + (Outdoor Area × Outdoor Price/m²) — commercial outdoor meter price = 35% of indoor; updates automatically or via Excel when prices/areas change,جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-2-065,2,"Protection improvement: Business Rule on UW Units screen makes all fields Read-Only once Status Reason reaches Contracted to prevent accidental edits to price/area/activity; 72-Hour Expiration Dashboard (View/Dashboard for Sales Ops showing bookings nearing 72h expiry e.g., less than 12 hours remaining and units automatically turned to Blocked for quick follow-up or re-release to Available)",جديد,S02-List ↗,جديد — لم يُقيَّم
+REQ-3-066,3,"Module purpose: Capture, qualify, assign, track leads",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-067,3,"Lead creation from multiple sources (web, social, call center, self-generated, employee)",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-068,3,"Configurable Sales Team Hierarchy & Assignment Queues (round-robin, skill-based, weighted)",مغطّى جزئياً,S07-List ↗,✅ Customization
+REQ-3-069,3,Two Validation Options: Open Race vs Validation Mode (duplicate warning/rejection),مغطّى جزئياً,S07-List ↗,⚠️ Customization
+REQ-3-070,3,"Comprehensive Client Data (Name variants, Entity Type, Address, Phone validation, Email mandatory, Job, Industry, Customer Type)",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-071,3,"Legal Documentation (ID, Passport, Tax ID, Commercial Registration (CR), WHT/VAT certs) with upload + validation.",مغطّى جزئياً,S07-List ↗,✅ Customization
+REQ-3-072,3,"Activity Tracking & Counter (Last Activity Age, Lead Age, Effective Age)",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-073,3,"Automatic Lead Reassignment (unreachable/unqualified, based on timeframe & source priority)",مغطّى جزئياً,S07-List ↗,⚠️ Customization
+REQ-3-074,3,Lead Status Progression (Draft → Assigned → Processing → Freeze → Pricing → Expression of Interest (EOI) → Hold → Booking → Reservation),مغطّى جزئياً,S07-List ↗,✅ Standard + Customization
+REQ-3-075,3,"Notifications (active leads, reassignment, duplicates, reminders)",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-076,3,Broker Relationship indicators & linking,مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-077,3,"Internal Components (Lead Record fields, validation tables, activity log, team hierarchy, queues, prioritization)",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-078,3,"Export to Finance (potential/confirmed buyer, docs, initial payments)",مغطّى جزئياً,S07-List ↗,⚠️ Integration
+REQ-3-079,3,"Internal Lead Details (property type, budget, size, move-in date, lease term, reason)",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-080,3,Lead Scoring & Priority levels,مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-081,3,Call Center queues & distribution,مغطّى جزئياً,S07-List ↗,⚠️ Customization
+REQ-3-082,3,Warning messages & alerts,مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-083,3,Workflow (Lead creation → Validation → Assignment → Processing → Reassignment → Pricing → Expression of Interest (EOI)/Hold/Booking/Reservation → Refunds before Hold),مغطّى جزئياً,S07-List ↗,✅ Standard + Customization
+REQ-3-084,3,"Report: Pipeline, Source Performance, Sales Activity, Reassignment Log, Client Classification.",مغطّى بالكامل,S07-List ↗,✅ Standard
+REQ-3-085,3,"Automation (distribution, status updates, age counters, reassignment, alerts, dynamic mandatory fields, format validation)",مغطّى جزئياً,S07-List ↗,✅ Standard + Customization
+REQ-3-086,3,"Linking: Projects, Broker, Call Center, Expression of Interest (EOI)/Hold/Booking/Reservation, Customer, Commission, Leasing, HR (sales team hierarchy)",مغطّى جزئياً,S07-List ↗,✅ Standard + Customization
+REQ-3-087,3,"Integration with Microsoft Dynamics (lead master, customer profile, docs, activity logs, assignments)",مغطّى جزئياً,S07-List ↗,⚠️ Integration
+REQ-3-088,3,"Bulk Import of Leads with Duplicate Check and Restricted Export (import file, validation report, export only for authorized roles)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-089,3,"Broker Path Configuration & Round Order (broker route setup, queue order, prioritization rules)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-090,3,"Validation Policy by Source and Branch (validation_days, action_mode Open Race vs Validation, per source/branch)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-091,3,"Lead Freeze & Pricing Form Stages with Reason Tracking (Freeze reason, Pricing Form completion, Effective Age recalculation)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-092,3,"Lead Activity Log Detail (activity type, assigned date, communication log, Last Activity Age auto-update)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-093,3,"Budget / Authority / Need / Timeline (BANT) Qualification Scoring (BANT_Score, BANT_70_Pct threshold, qualification gate before Expression of Interest (EOI))",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-094,3,"Hybrid Distribution & AutoPull Rules (AutoPull_2h_7d_30, OpenLeadsCap=40, Against_Source_Col, Allow_Duplicate, Block_Broker_During_Active_Company_Validation)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-095,3,"Service Level Agreement (SLA) & Activity Age Enforcement (Activity_Age, Activity_Type, Service Level Agreement (SLA) timers, auto-reassignment on breach)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-096,3,"UW Leads list views: Active Leads (Lead..., Activity..., Lead Status, Name *, Code, Mobile 1, Interested Project..., Source, Broker, Channel, Owner, Manager (Owner)..., Created By, Created On) and Leads Extract (secure view hiding Mobile column to extract lead reports without leaking customer numbers); bulk actions: select rows > ASSIGN (to Me or User or Team), IMPORT DATA > Download Template for Import (UW Lead.xlsx); Lead Code exists only for migrated old-system leads, new leads left without code",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-097,3,"New UW Lead Form — 4 sections + Activities/Notes side panel: General (Name *, Sales Person * default creator, Source * dropdown 17 sources: Broker, Social Media, Existing Client, Board Member, Walkin, Sales Center Sign, Corporate, Newspaper, TV, SMS, Exhibitions & Events, Ambassador, Employee, Sales Team, R Leads, Recidency Program, Call Center; Source Type * dynamic e.g., Facebook Ad/Instagram Ad/LinkedIn Ad/Facebook Page; Channel * CIL/Call Center/Walkin/Digital; Channel Type * LinkedIn/Instagram/Facebook/Website; Walkin Location * New Cairo/Zayed Office; Interested Project * and Interested Project 2: CINCO, GRANOΥ, PRK Vie, Sky Ramp, White Residence, IT, White Walk, THE GRYD, Future Projects; Lead Status * New/Not Reached/Follow up/Closing/Dead/Lost/Test Data Hold; FollowUp Date, Team * O Team, Is Sales, First/Second Selected Unit, Side Notes, Lead Code, Email *, Unit Type, Area, Broker * mandatory if Source is Broker, Lead Transformed * Yes/No, Effective Date, Marketing Campaign, Campaign Agency), Mobile Info (Mobile * with country lookup Egypt + number without 02, Mobile 2, Mobile 3), EOI Info (National ID *, Issue date, Home Address *, Employer, Position, Arabic Name *, Customer linkable to existing customer up to ~4 leads per customer, Place of Issue, Nationality *, Home Phone, Occupation, Comm. Method, EOI Created, Unit Owner), Owner Units + Activities (Email, Appointment, Meeting, Message, Phone Call, Site Tour, WhatsApp, Add task)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-098,3,"UW Leads strict business rules: (1) Mandatory Activity — system prevents Sales from changing Lead Status from New to Follow up (or any follow-up status) without recording at least one Activity explaining what was done with the customer; (2) Conversion condition — to create Customer or complete Booking, Lead Status must be changed to Closing; (3) Broker condition (CIL Routing) — when saving a lead with Source = Broker, system checks for an active Routing record for the broker under CIL type, otherwise blocks save with error 'Business Process Error: CIL Routing Issue'; (4) Delete permission — no delete for Sales or Operations teams (delete only via CRM Admin)",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-099,3,"UW Lead Routing (Sales > UW Lead Routing, Active CEO Lead Routing) fields: Name, Owner *, User * (sales name), Routing Type * (CIL, Call Center, Digital, Walkin), Routing Active Yes/No, Next in Line Yes/No, Sort * (numeric order 1..N), Team * O Team, Channel *, Walkin Location (New Cairo, Zayed Office), Broker; routing logic: Digital (from Marketing), Call Center, and Walkin (from Reception by location) distributed automatically via Round-Robin by Sort; Next in Line turns to No for who received his turn and restarts at end of list; 3-Hour SLA Rotation — if lead stays New for 3 hours, system moves it automatically to next Sales in Sort (works 24 hours even after 6 PM, not currently applied to Follow up/Not Reached); each active Sales must have 3 Routing records (Call Center, Digital, Walkin with branch); deactivating a departed employee: Routing Active = No and Next in Line = No, save, then DEACTIVATE; bulk add via EXPORT TO EXCEL > add rows with 3 channels and new Sort numbers > IMPORT DATA",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-3-100,3,"Lead Routing improvements: (1) Business Hours SLA — stop 3-hour counter outside official working hours (e.g., 6 PM to 10 AM) so leads are not rotated at night without Sales ability to respond; (2) Expand rotation scope and auto re-sequencing — optional rotation for Not Reached per sales policy, and auto renumber Sort column on DEACTIVATE of any departing employee instead of manual Excel edits per channel; (3) Automated Duplicate Detection — automatic matching rule on Mobile (after normalizing number and removing 02/+20) to prevent duplicate lead creation or conflict between sales teams without relying on manual search",جديد,S07-List ↗,جديد — لم يُقيَّم
+REQ-4-101,4,"Module purpose: Capture customer interest, manage deposits, prioritize sales",مغطّى بالكامل,S09-List ↗,✅ Standard
+REQ-4-102,4,Creation of Expression of Interest (EOI) from Leads module,مغطّى بالكامل,S09-List ↗,✅ Standard
+REQ-4-103,4,"Expression of Interest (EOI) Pricelist config (rules, limits, min deposit by project/phase/type/area)",مغطّى جزئياً,S09-List ↗,⚠️ Customization
+REQ-4-104,4,"Captures: Project, Phase, Unit Type/Subtype, Area, No. of EOIs, Multi-Expression of Interest (EOI) Type.",مغطّى بالكامل,S09-List ↗,✅ Standard
+REQ-4-105,4,Real-time Available EOIs display (max-reserved-used),مغطّى جزئياً,S09-List ↗,⚠️ Customization
+REQ-4-106,4,Multi-stage approval workflow (Sales → Ops → Finance),مغطّى جزئياً,S09-List ↗,✅ Standard + Config
+REQ-4-107,4,"Manage Expression of Interest (EOI) Payment, including min amount, paid amount, payment valid.",مغطّى جزئياً,S09-List ↗,✅ Standard + Integration
+REQ-4-108,4,"Post-payment actions: Hold, Booking, Reservation, Refund, Transfer.",مغطّى بالكامل,S09-List ↗,✅ Standard
+REQ-4-109,4,Expiration Date + Alert Dates,مغطّى جزئياً,S09-List ↗,✅ Customization
+REQ-4-110,4,Cancel Open EOIs (Expired/Cancelled + refund/transfer),مغطّى جزئياً,S09-List ↗,✅ Standard + Config
+REQ-4-111,4,Replace Payment Action (update status to Paid on bank reflection),مغطّى جزئياً,S09-List ↗,⚠️ Integration
+REQ-4-112,4,"Validation on customer data (ID for locals, passport for foreign)",مغطّى جزئياً,S09-List ↗,⚠️ Customization
+REQ-4-113,4,"Internal Components (Expression of Interest (EOI) record, pricelist, config table, real estate settings, printable forms)",مغطّى جزئياً,S09-List ↗,✅ Standard + Customization
+REQ-4-114,4,"Export to Finance (deposits, refunds, transfers, liability accounts, reconciliation, payment validation, cancel with transfer journal)",مغطّى جزئياً,S09-List ↗,⚠️ Integration
+REQ-4-115,4,"Internal (available slots, expiration logic, approval logs, validation results, counters)",مغطّى جزئياً,S09-List ↗,✅ Standard + Customization
+REQ-4-116,4,Workflow (Lead → Draft → Approval → Payment → Paid → Next Action or Cancel/Expire),مغطّى بالكامل,S09-List ↗,✅ Standard
+REQ-4-117,4,"Report: Expression of Interest (EOI) Status, Payment, Demand by type, Refund/Transfer.",مغطّى بالكامل,S09-List ↗,✅ Standard
+REQ-4-118,4,"Automation: auto-fill lead data, calc available EOIs, auto IDs, auto status, auto forms, email alerts.",مغطّى جزئياً,S09-List ↗,✅ Standard + Customization
+REQ-4-119,4,"Linking: Leads, Inventory, Pricing, Hold/Booking/Reservation, Cancellation, Finance, Customer.",مغطّى جزئياً,S09-List ↗,✅ Standard + Integration
+REQ-4-120,4,"Integration with Microsoft Dynamics (Expression of Interest (EOI), customer, projects, payment, deposits as liabilities)",مغطّى جزئياً,S09-List ↗,⚠️ Integration
+REQ-4-121,4,"Expression of Interest (EOI) Unit Preferences & Multi-Expression of Interest (EOI) Handling (bedroom config, area_from / area_to, Expression of Interest (EOI) unit preference lines)",جديد,S09-List ↗,جديد — لم يُقيَّم
+REQ-4-122,4,"Expression of Interest (EOI) Deposit Tiers & Bank Transfer Verification (eoi_deposit_tier, bank_transfer_number uniqueness check before saving payment)",جديد,S09-List ↗,جديد — لم يُقيَّم
+REQ-4-123,4,"Expression of Interest (EOI) Allocation Log & Queue Rank (queue_rank, allocation log, slot linking before unit exposure)",جديد,S09-List ↗,جديد — لم يُقيَّم
+REQ-4-124,4,"Expression of Interest (EOI) Customer Signature Capture (customer_signature, form signed flag is_form_signed before seat issuance)",جديد,S09-List ↗,جديد — لم يُقيَّم
+REQ-4-125,4,"Launch Slots & QR Flow (Slots, QR token with QRTokenTTLHours=48, FallbackPollSeconds=3, EOI_Sign_Gate before payment)",جديد,S09-List ↗,جديد — لم يُقيَّم
+REQ-4-126,4,"Expression of Interest (EOI) Deposit Tier & Global Bank Transfer Check (Deposit_Tier_ID, Bank_Transfer_Glob uniqueness across all payments, DRAFT_SIGNED state)",جديد,S09-List ↗,جديد — لم يُقيَّم
+REQ-4-127,4,"Allocation Queue & Deal Classification (queue_rank, Allocated_Unit_ID, Deal_Classification, PostAllocationBookingWindowHours=48)",جديد,S09-List ↗,جديد — لم يُقيَّم
+REQ-5-128,5,Module purpose: Temporarily secure unit & payment plan with deposit,مغطّى بالكامل,S10-List ↗,✅ Standard
+REQ-5-129,5,Initiation from Leads or Paid Expression of Interest (EOI),مغطّى بالكامل,S10-List ↗,✅ Standard
+REQ-5-130,5,"Inheritance of Customer, Lead, Project/Phase, Paid Expression of Interest (EOI) Amount.",مغطّى بالكامل,S10-List ↗,✅ Standard
+REQ-5-131,5,"Captures: Plan Type/Plan, Holding Receipt (mandatory), bank details.",مغطّى جزئياً,S10-List ↗,⚠️ Customization
+REQ-5-132,5,"System calculates: Unit Price Before/After Discount, Discount %, Holding Min, Total Paid (Expression of Interest (EOI)+Hold)",مغطّى جزئياً,S10-List ↗,⚠️ Customization
+REQ-5-133,5,3-step approval workflow (Ops → Sales → AR/Finance),مغطّى جزئياً,S10-List ↗,✅ Standard + Config
+REQ-5-134,5,Expiration Date auto-calc (plan duration or custom expiry),مغطّى جزئياً,S10-List ↗,✅ Customization
+REQ-5-135,5,"Configurable Hold Type (Per Day/Per Time), Auto-Unhold, Price Lock.",مغطّى جزئياً,S10-List ↗,⚠️ Customization
+REQ-5-136,5,Auto-Renewal logic (15 min left → 4h extension + Ops approval),مغطّى جزئياً,S10-List ↗,⚠️ Customization
+REQ-5-137,5,Manual extension requests (Head of Sales/Ops approval),مغطّى جزئياً,S10-List ↗,⚠️ Customization
+REQ-5-138,5,Dynamic Hold Duration by Customer Type (Local/Foreign/International),مغطّى جزئياً,S10-List ↗,⚠️ Customization
+REQ-5-139,5,Cancellation workflow (simple or with transfer),مغطّى جزئياً,S10-List ↗,✅ Standard + Config
+REQ-5-140,5,Finance team verifies payment & transfers to Safe Box,مغطّى جزئياً,S10-List ↗,⚠️ Integration
+REQ-5-141,5,"Internal Components (Hold Request record, settings, logic, printouts)",مغطّى جزئياً,S10-List ↗,✅ Standard + Customization
+REQ-5-142,5,"Export to Finance: amounts, journals, AR approval, financial verification",مغطّى جزئياً,S10-List ↗,⚠️ Integration
+REQ-5-143,5,"Internal detail: auto Hold Ref No., expiry calc, payment tracking, audit logs",مغطّى بالكامل,S10-List ↗,✅ Standard
+REQ-5-144,5,Workflow: Draft → Approval → Ops → Held → AR/Finance → Booking/Reservation,مغطّى بالكامل,S10-List ↗,✅ Standard
+REQ-5-145,5,"Report: Status, Expiring Holds, Payment Report, Extension Log",مغطّى بالكامل,S10-List ↗,✅ Standard
+REQ-5-146,5,"Automation: unique Hold Ref No., auto expiry calc, auto unit block/release, auto-renewal, alerts, price update.",مغطّى جزئياً,S10-List ↗,⚠️ Standard + Customization
+REQ-5-147,5,"Linking: Leads, EOIs, Inventory, Pricing, Booking, Reservation, Cancellation, Finance, Customer Service.",مغطّى جزئياً,S10-List ↗,✅ Standard + Integration
+REQ-5-148,5,"Integration with Microsoft Dynamics (hold data, deposits, status, approvals)",مغطّى جزئياً,S10-List ↗,⚠️ Integration
+REQ-5-149,5,"Hold Experience & Reason Codes (hold_experience, hold_reason, hold_start_date / hold_end_date with audit)",جديد,S10-List ↗,جديد — لم يُقيَّم
+REQ-5-150,5,"Hold Customer Identity Fields (customer_name_arabic, customer_name_english, customer_address, customer_type) with Inheritance Audit.",جديد,S10-List ↗,جديد — لم يُقيَّم
+REQ-5-151,5,"Hold Amount Policy & Auto-Unhold Flags (Hold_Amount_Policy, Auto_Unhold_Flag, Auto_Unhold_Enabl, Expiry_Date auto-release)",جديد,S10-List ↗,جديد — لم يُقيَّم
+REQ-5-152,5,"Safe Box Financial Verification Gate (Finance verification before Held activation, Bank_Transfer_No check)",جديد,S10-List ↗,جديد — لم يُقيَّم
+REQ-6-153,6,Module purpose: Formalize customer intent with partial booking payment,مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-154,6,"Initiation from Holding, Lead, or Expression of Interest (EOI)",مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-155,6,"Inheritance of Customer, Unit, Project, Plan, Discounts, Paid Amounts.",مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-156,6,User Inputs: Reservation % & Booking Paid Amount,مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-157,6,Calculation: Reservation Amount & Remaining Amount,مغطّى جزئياً,S11-List ↗,⚠️ Customization
+REQ-6-158,6,Multi-stage approval workflow (Sales → Ops → AR/Finance),مغطّى جزئياً,S11-List ↗,✅ Standard + Config
+REQ-6-159,6,Payment via CREATE PAYMENT button (linked to Accounting module),مغطّى جزئياً,S11-List ↗,⚠️ Integration
+REQ-6-160,6,"Expiration Date mgmt: auto-set, extendable with log",مغطّى جزئياً,S11-List ↗,⚠️ Customization
+REQ-6-161,6,"Payment State tracking (Pending, Collected, Partial)",مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-162,6,Transition to CREATE RESERVATION upon approval/payment,مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-163,6,Price Locking at unit selection,مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-164,6,Attach Payment Proof (mandatory),مغطّى جزئياً,S11-List ↗,⚠️ Customization
+REQ-6-165,6,"Custom Fields: Customer Address, Director Name, Clubhouse/Parking, Legal Name, Arabic Name, Customer Status, Payment Receipt Toggle.",مغطّى جزئياً,S11-List ↗,⚠️ Customization
+REQ-6-166,6,"Separate formats: Individual (ID/Passport) vs Company (Commercial Registration (CR), rep info)",مغطّى جزئياً,S11-List ↗,⚠️ Customization
+REQ-6-167,6,"Email Alerts for Expiry (Sales, Head of Sales, AR)",مغطّى جزئياً,S11-List ↗,✅ Standard + Config
+REQ-6-168,6,Reset to Draft After Expiry (Ops Manager),مغطّى جزئياً,S11-List ↗,⚠️ Customization
+REQ-6-169,6,Sales Reassign Functionality,مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-170,6,"Internal components: Booking Request Record, Extend Log, Custom Fields",مغطّى جزئياً,S11-List ↗,✅ Standard + Config
+REQ-6-171,6,"Export to Finance: Booking Paid, Pre-Booking Paid, Remaining Amount, Journals",مغطّى جزئياً,S11-List ↗,⚠️ Integration
+REQ-6-172,6,Finance Approval (AR) to verify payment structure,مغطّى جزئياً,S11-List ↗,✅ Standard + Config
+REQ-6-173,6,"Audit Trail: Actions, Approvals, Extensions",مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-174,6,"Report: Status, Payments, Expiration Alerts, Extension Audit",مغطّى بالكامل,S11-List ↗,✅ Standard
+REQ-6-175,6,"Automation: Unique Booking Number, Inheritance of data, Calc of amounts, Auto Expiry, Price Lock, Expiry Alerts.",مغطّى جزئياً,S11-List ↗,⚠️ Standard + Customization
+REQ-6-176,6,"Linking: Leads, Expression of Interest (EOI), Hold, Inventory, Reservation, Finance, Customer Mgmt, HR (reassign), Cancellation.",مغطّى جزئياً,S11-List ↗,✅ Standard + Integration
+REQ-6-177,6,"Integration with Microsoft Dynamics: Sync booking data, payments, financial obligations.",مغطّى جزئياً,S11-List ↗,⚠️ Integration
+REQ-6-178,6,Booking Form Types (booking_form: Individual with ID/Passport vs Company with Commercial Registration (CR) and representative info),جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-179,6,"Booking Expiry Extension Log Detail (extend log: old expiry, new expiry, extender, reason, approval)",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-180,6,"Booking Process Flow (BPF) Guided Path & 72h Multi-Vendor Timer (BPF_Stage, Booking_Expiry_72h, Booking_Source_Policy, Booking_Stakeholder matrix)",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-181,6,"Booking Approval Matrix & Stakeholder Routing (Booking_Approval_Matrix, Booking_Stakeholder, Booking_Code auto-generation)",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-182,6,"Booking 5-stage Business Process Flow: (1) Booking Details (Sent to Approval? No → Yes on save), (2) Manager Approval (Manager Approval = Yes + Save), (3) Director Approval (Director Approval = Yes + Save), (4) Sales Operations Validation (Sales Approved? = Yes + Reservation % + Save — Expiration Date Calc auto-calculated +72 hours here), (5) Finance Approval (Finance Approved? = Yes + Save)",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-183,6,"New Booking fields — Left column (general): Booking Code auto e.g., Book-53, Sales Person *, Booking Date *, Manager, Director, Hold Request, EOI, Unit *, Project * auto from unit, Customer *, Lead Name *, Broker, Broker agent, Sales Office (New Cairo, Zayed), Status Reason (Open, Pending Manager Response, Approved by Sales Ops., Pending A/R Response, etc.), Receipt Total Value; Right column (financial & authorization): Currency * (EGP, USD, SAR, GBP), Booking Amount * (100,000.00 per company policy unless Exception), Validate * Yes/No (must be set to Yes before creating Reservation), Payment Total, Active Receipt, Unit Price Before Disc auto from UW Units, Discount (amount value), EOI Amount, Unit After Price auto-calculated, Reservation % * (entered as decimal e.g., 0.05 for 5%), Remaining Res Amount auto, Parking Price, Storage Price, Reservation Amount auto, Payment Plan, Days Extended, Expiration Date Calc; 4 sub-grids: Booking Payment (Booking) (Name *, Booking *, Payment Number check/transfer number, Payment Amount *, Amount To Pay, Receipt, Replaced Check, Owner *, Payment Type * Booking/Finishing_Insurance/Maintenance/Construction Work/Maintenance Difference/Maintenance Difference Replacement/Parking/Storage/Club House/EOI/Reservation Payment/Remaining Reservation, Remaining Amount, Payment Date *, Status Reason Under Collection/Bounced/Collected/Cancelled — for A/R to issue receipt), Stakeholder (Booking) (Customer *, Booking *, Reservation, Contract, Owner *), UW Receipts (Booking), Salesperson Assignment (Booking) (Sales Person, Percent e.g., 50%, Type PO/MGR/DIR, EOI, Booking *, Reservation, Manager, Director, Contract); bottom sections: Manager Approved On, Director Approved On, Sent to Finance Yes/No, Finance Approved On, Cancelation (Cancel, Cancel Reason, Cancel Approved)",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-184,6,"Booking inventory effect: unit automatically changes from Available to Booked; if payment not completed within 72 hours, booking expires automatically and unit changes to Blocked; printed report: ... > Run Report > Booking Form (AR) (نموذج حجز/تخصيص)",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-185,6,"Calculation: Booking Amount = Unit After Price × Reservation % (e.g., 61,000,000 × 0.05 (5%) = 3,050,000); Remaining Res/Down Pay = Reservation (or Down Payment) Amount − Booking Amount (e.g., 3,050,000 − 100,000 = 2,950,000); Expiration Date Calc = Booking Date & Time + 72 Hours (3 Days) (e.g., 9/3/2026 ← 9/6/2026 12:56 PM)",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-6-186,6,"Stakeholders display improvement: in Booking Form (AR) report, second partner added in Booking does not appear in printed Booking Form (AR) (while it appears correctly in Reservation Form); fix SSRS Dataset of Booking Form (AR) to fetch all records linked in UW Stakeholder (Booking) and display them same as reservation form",جديد,S11-List ↗,جديد — لم يُقيَّم
+REQ-7-187,7,"Module purpose: Capture full down payment, validate customer, manage add-ons, prerequisite for contract.",مغطّى بالكامل,S12-List ↗,✅ Standard
+REQ-7-188,7,"Initiation from Lead, Expression of Interest (EOI), Hold, Booking.",مغطّى بالكامل,S12-List ↗,✅ Standard
+REQ-7-189,7,Customer Data Verification (Local/International/Foreign with IDs),مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-190,7,"Detailed Financial Calculation (Reservation Amount, Installment, Delivery Payment, LOI, Paid Before/After, To Be Paid)",مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-191,7,"Manage Services & Add-ons, including Parking, Clubhouse, Storage, Maintenance.",مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-192,7,"Payment Plan Selection (Standard, Discounted, LOI)",مغطّى جزئياً,S12-List ↗,✅ Standard + Config
+REQ-7-193,7,Approval Workflow: Ops → AR → Finance,مغطّى جزئياً,S12-List ↗,✅ Standard + Config
+REQ-7-194,7,"Payment Collection (CREATE PAYMENT, deposit confirmation)",مغطّى جزئياً,S12-List ↗,⚠️ Integration
+REQ-7-195,7,"Reservation Expiration Config (days, alerts, counter)",مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-196,7,"Cancellation Config (reasons, fees, refund %)",مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-197,7,Reinstatement (reuse cancelled unit amounts),مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-198,7,Termination Handling,مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-199,7,Customer Mgmt (add/change/remove customers),مغطّى بالكامل,S12-List ↗,✅ Standard
+REQ-7-200,7,Plan Change Handling (auto recalculation of installments),مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-201,7,Print Formats (Company vs Individual),مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-202,7,"Reservation Payment Status (Collected, Under Collection, Resubmitted, Rejected)",مغطّى بالكامل,S12-List ↗,✅ Standard
+REQ-7-203,7,Reschedule Payment Plan by Upload,مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-204,7,Reservation Amount Variability (less than minimum with warning),مغطّى جزئياً,S12-List ↗,⚠️ Customization
+REQ-7-205,7,"Internal Components (Reservation Record, Add-on Lines, Logs, Templates)",مغطّى جزئياً,S12-List ↗,✅ Standard + Config
+REQ-7-206,7,"Export to Finance (reservation, delivery, installments, add-ons, LOI, cancellation, upgrades/downgrades)",مغطّى جزئياً,S12-List ↗,⚠️ Integration
+REQ-7-207,7,Downgrade Case Handling (% to Other Income),مغطّى جزئياً,S12-List ↗,⚠️ Customization + Integration
+REQ-7-208,7,"Audit Trail (status changes, plan changes, cancellations)",مغطّى بالكامل,S12-List ↗,✅ Standard
+REQ-7-209,7,Workflow: Reservation lifecycle from creation → approval → payment → status updates → contract or unit change,مغطّى بالكامل,S12-List ↗,✅ Standard
+REQ-7-210,7,"Report: Pipeline, Expiring Reservations, Payment Status, Unit Change Requests, Services/Add-ons.",مغطّى جزئياً,S12-List ↗,✅ Standard + Config
+REQ-7-211,7,"Automation: Auto date, auto financial calc, auto status, notifications, plan change recalculation, deduction of previous payments, auto journal entries for unit change fees.",مغطّى جزئياً,S12-List ↗,⚠️ Standard + Customization
+REQ-7-212,7,"Linking: Leads, Expression of Interest (EOI), Hold, Booking, Inventory, Pricing, Contract, Cancellation, Customer Mgmt, Commission, Finance, Customer Care.",مغطّى جزئياً,S12-List ↗,✅ Standard + Integration
+REQ-7-213,7,"Integration with Microsoft Dynamics: Sync reservation details, payments, financial implications, unit change requests.",مغطّى جزئياً,S12-List ↗,⚠️ Integration
+REQ-7-214,7,"Reservation Cancellation Fields (cancel_reason_id, cancel_reason_text, cancel_date, cancel_approved) with Fee Linkage.",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-215,7,"Reservation Add-on Amounts Detail (club_house_amount, delivery_payment, default_discount, currency_id)",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-216,7,Reservation Broker Linkage (broker_id on Reservation with commission trigger check),جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-217,7,"Reserved Lock & Checks vs Bank Transfer Decision (Checks_vs_BankTran, Print_Contract_Gate, Financial_Status lock on Reserved)",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-218,7,"Add-ons Price List Lines (Addons_PriceList, Price_List_Item, Addon_ID per line with amounts)",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-219,7,"UW Reservations creation: from inside Booking (after Validate = Yes) > v > UW Reservations > ADD NEW UW RESERVATION; if Booking Validate is not Yes, system refuses to save Reservation with error 'Business Process Error: This Unit is booked for another Customer'; record takes auto code RES-11,298; when Validate = Yes and saved, unit changes from Booked to Reserved",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-220,7,"New UW Reservation fields — General: Reservation Date * auto on save, Project, Unit *, Unit Type (Sold), EOI, Down payment Amt * calculated, Installment Amount * calculated, Offer Discount *, Cash Discount *, NPV Discount *, Xception Discount * (e.g., 425,000.00), Sales Person *, Reservation To Manag..., Validate * Yes/No (to confirm conversion to Reserved), Merged, Reservation Type * (New Sales, Upgrade, Downgrade, Change Payment Plan), Old Reservation, Status Revert To * (Available / Blocked — on cancellation set to Blocked), Created By, Customer *, Broker, Broker agent, Remaining Down Pay... calculated, Maintenance * calculated on original price, Parking Slot *, Parking *, Storage Price *, Storage Slot *, Club House *, Unit Price * (original before discount), Final Price (after discounts), Currency *, Reservation Manager *, Reservation Director, Reservation Exec. Desc..., Comments, Booking, Booking Amount, Payment Plan *, Payment plan req ref; UW Stakeholder (Reservation) inherits partners automatically from Booking; Source and Channel (Source *, Source Type *, Channel *, Channel Type *, Walkin Location, Sales Type Direct etc.); Cancel Reservation (Cancel Yes/No, Cancel Approved, Cancel Reason List: Cancel, Upgrade, Downgrade, Consolidate, Change Payment Plan, Bounced, Cancel Reason Text * e.g., Financial status, Termination, the client didn't sign the reser..., upgrade, change the owner name from i..., cancellation, Cancellation Date — cancellation deducts 3% penalty from unit price); Payment Data (Payment Total, Validated Amount, Actual Receipt, Custom Pay Plan, Replacement Total, Total Receipt Amount, Collected Amount); Contract Data (Overseas *, Ready To Sign, Old Comments, Legal Action, Sent Overseas, Ready To Sign On); sub-grids CED Reservation Payments, Receipts (CED Receipts), Salesperson Assignment (Reservation) inherits co-sales automatically",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-221,7,"Reservation printed report (Run Report > Reservation Form — 2 PDF pages): Page 1 — reservation form (number and date, land owner name امارات الخير للاستثمار العقاري, First: customer data showing first and second customer with full data + customer source, Second: unit data, Third: financial data showing unit price, reservation down payment, maintenance insurance amount calculated on original price, and installment years in Arabic tafqeet, Fourth: 8 general conditions + partners acknowledgment + 5 signatures); Page 2 — full Payment term table (installments 1..33 totaling 100.00% on final price + maintenance 1..4 totaling 10.00% on original price) + 5 signatures",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-222,7,"Calculation: Installment Amount (in Reservation) = Final Price − Down Payment Amt (e.g., 61,000,000 − 3,050,000 = 57,950,000); Maintenance Amount = Unit Original Price (Before Discount) × Maintenance % — calculated on original price before discount (e.g., 61,425,000 × 10% = 6,142,500) while unit installments are calculated on Final Price (61,000,000); Reservation cancellation penalty = 3% of unit value",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-7-223,7,"Maintenance reference clarity improvement: since Maintenance is calculated on Original Price while installments are calculated on Final Price after discount, add a clear note in Reservation Form calculation table stating that 10% maintenance is calculated on original unit price before any discounts while installments are calculated on final price after discount, to avoid any customer confusion on review",جديد,S12-List ↗,جديد — لم يُقيَّم
+REQ-8-224,8,Module purpose: Manage lifecycle of customer sales contracts (generation → approvals → payments → compliance → legal → delivery),مغطّى بالكامل,S13-List ↗,✅ Standard
+REQ-8-225,8,Automatic Contract Creation (unique Serial Number from Reservation),مغطّى بالكامل,S13-List ↗,✅ Standard
+REQ-8-226,8,"Pre-population of Reservation Data (unit, customer, pricing, terms, etc.)",مغطّى بالكامل,S13-List ↗,✅ Standard
+REQ-8-227,8,"Attachment of Finishing Specs, Floor Plan, Master Plan",مغطّى جزئياً,S13-List ↗,⚠️ Customization
+REQ-8-228,8,Payment Schedule Upload via Excel (validation vs Reservation/Contract),مغطّى جزئياً,S13-List ↗,⚠️ Customization
+REQ-8-229,8,Maintenance & Additional Fees in Payment Schedule,مغطّى جزئياً,S13-List ↗,⚠️ Customization
+REQ-8-230,8,"Check Handling (attachment, serialization; mandatory local, optional foreign)",مغطّى جزئياً,S13-List ↗,⚠️ Customization
+REQ-8-231,8,Approval Workflow: Sales Ops → Finance → CEO,مغطّى جزئياً,S13-List ↗,✅ Standard + Config
+REQ-8-232,8,Contract Status Tracking (signature cycle: Ready → Client Signed → Mgmt Signed → CEO Signed → Delivered),مغطّى جزئياً,S13-List ↗,✅ Standard + Config
+REQ-8-233,8,"Payment Collection & Follow-up (collec_payment, penalties, notifications)",مغطّى جزئياً,S13-List ↗,⚠️ Customization + Integration
+REQ-8-234,8,Non-payment Escalation → Finance/Collections/Legal,مغطّى جزئياً,S13-List ↗,⚠️ Customization
+REQ-8-235,8,"Legal Action (warnings, termination, holds)",مغطّى جزئياً,S13-List ↗,⚠️ Customization
+REQ-8-236,8,"Policies & Procedures for Contract Editing, Cancellation, Overseas Plans, Holds.",مغطّى جزئياً,S13-List ↗,⚠️ Partial
+REQ-8-237,8,Owner/Manager/Director Assignments Post-Approval,مغطّى بالكامل,S13-List ↗,✅ Standard
+REQ-8-238,8,Excel Bulk Updates for Status,مغطّى جزئياً,S13-List ↗,⚠️ Customization
+REQ-8-239,8,"Internal Components (Contract Record, Payment Schedule, Check Records, Approvals, Attachments, Audit Trail)",مغطّى بالكامل,S13-List ↗,✅ Standard
+REQ-8-240,8,"Export to Finance (contract value, payment schedule, checks, penalties, collections, commissions, legal)",مغطّى جزئياً,S13-List ↗,⚠️ Integration
+REQ-8-241,8,Commission Triggers for Sales,مغطّى جزئياً,S13-List ↗,✅ Standard + Config
+REQ-8-242,8,"Internal to Module (templates, Excel upload, attachment workflow, locations, variations)",مغطّى بالكامل,S13-List ↗,✅ Standard
+REQ-8-243,8,Workflow: Reservation → Contract → Approval → Signature → Payment → Delivery/Legal,مغطّى بالكامل,S13-List ↗,✅ Standard
+REQ-8-244,8,"Report: Contract Status, Payment Forecast, Overdue Payments, Audit Trail, Contract Documents.",مغطّى جزئياً,S13-List ↗,✅ Standard + Config
+REQ-8-245,8,"Automation: Serial Numbers, data transfer, validation of payment schedule, check serialization, status changes, penalties, reminders, legal escalation, CEO signature logging.",مغطّى جزئياً,S13-List ↗,⚠️ Standard + Customization
+REQ-8-246,8,"Linking: Reservation, Inventory, Pricing, Commission, Termination, Ownership Change, Upgrade/Downgrade, Legal, Finance, Development.",مغطّى جزئياً,S13-List ↗,✅ Standard + Integration
+REQ-8-247,8,"Integration with Microsoft Dynamics (contract master data, payments, balances, penalties, legal status)",مغطّى جزئياً,S13-List ↗,⚠️ Integration
+REQ-8-248,8,"Contract Payment Schedule Excel Upload Validation (excel_sheet_url, validation against Reservation/Contract amounts before activation)",جديد,S13-List ↗,جديد — لم يُقيَّم
+REQ-8-249,8,"Contract Balance & Collection Tracking (balance_amount, collec_payment, contract_date, cancellation fields on Contract)",جديد,S13-List ↗,جديد — لم يُقيَّم
+REQ-8-250,8,"Contract 8 Templates & Combined Stakeholder (Contract_8_Templat, Combined_Stakeholder, Contract_AutoGen with serial)",جديد,S13-List ↗,جديد — لم يُقيَّم
+REQ-8-251,8,"Check Serial Uniqueness & Collection Status (Check_Serial_Unique, Collection_Status, Broker_Claim linkage)",جديد,S13-List ↗,جديد — لم يُقيَّم
+REQ-8-252,8,"UW Contracts creation: from inside Reservation > v > UW Contracts > ADD NEW UW CONTRACT; record takes auto code Con - 7,149 / Con - 7,186 and inherits all financial data, discounts, partners, plan, and split from Reservation; when Approve = Yes and saved, unit changes from Reserved to Contracted",جديد,S13-List ↗,جديد — لم يُقيَّم
+REQ-8-253,8,"New UW Contract fields: Name auto (Con - 7,149), Contract Date, combined stakeholder, Comments, Approve * Yes/No, Approved on, Contract Director, Contract Manager, Contract Delivery Date, Delivery Duration in months e.g., 42, Delivery Date, Grace period per Year (12), Grace Duration (18), Contract Outdoor Area, Contract Garden Area, Sold Indoor Area, Payment Plan Units, Status Reason, Contract Type * (New Sales); HandOver section: Legal Case, Legal Notes; Contract Status section (tracks signing cycle and commissions): Sent to Finance, Received From Finance, Sent to Owner, Received From Owner, Sent to Partner, Received From Partner, Sent Overseas, Contract Ready, Contract Sign Status (Ready to Sign), Signed with Developer, Sent to DC, Contract Hold *, Hold Reason, Broker Claim *, Broker Claim on, Incentive Claim *, Incentive Claim on, Paid commission, Remaining commission; sub-grids: Stakeholder, Salesperson Assignment, Receipts, Contract Approval, Notes (to attach contract, stamped claim, and commission calculation -Cal.pdf)",جديد,S13-List ↗,جديد — لم يُقيَّم
+REQ-8-254,8,"Contract printed reports (Run Report — 8 legal contract templates selected by unit type and customer nationality/residence): Admin, Admin Overseas, CLINIC, CLINIC OverSeas, Commercial, Commercial Overseas, Residential, Residential OverSeas",جديد,S13-List ↗,جديد — لم يُقيَّم
+REQ-9-255,9,"Module purpose: Structured process for Reservation/Contract cancellations (fees, refunds, approvals, repricing)",مغطّى بالكامل,S14-List ↗,✅ Standard
+REQ-9-256,9,Cancellation Request Submission → Ticket Creation,مغطّى جزئياً,S14-List ↗,⚠️ Customization
+REQ-9-257,9,Cancellation Reason (dropdown),مغطّى جزئياً,S14-List ↗,✅ Standard + Config
+REQ-9-258,9,Cancellation Form Generation (client signature),مغطّى جزئياً,S14-List ↗,⚠️ Customization
+REQ-9-259,9,Multi-stage approval workflows (Reservation: HOS → Ops → Finance; Contract: CRM system → HOS → Ops → Finance),مغطّى جزئياً,S14-List ↗,✅ Standard + Config
+REQ-9-260,9,Automatic Fee Calculation (default % or editable %),مغطّى جزئياً,S14-List ↗,✅ Standard + Config
+REQ-9-261,9,Refund Amount Calculation & Tracking (Paid – Fee),مغطّى بالكامل,S14-List ↗,✅ Standard
+REQ-9-262,9,Reservation-specific actions (down payment collected/bounced),مغطّى جزئياً,S14-List ↗,⚠️ Customization
+REQ-9-263,9,Contract-specific actions (vacant vs non-vacant unit handling),مغطّى جزئياً,S14-List ↗,⚠️ Customization
+REQ-9-264,9,Penalty deduction for bounced/rejected payments,مغطّى جزئياً,S14-List ↗,⚠️ Customization
+REQ-9-265,9,Final compensation calculation for terminations,مغطّى جزئياً,S14-List ↗,⚠️ Customization
+REQ-9-266,9,"Cancellation Financial Settlement Detail (cancellation_fee, refund_amount, refund_processed, account_id, journal linkage)",جديد,S14-List ↗,جديد — لم يُقيَّم
+REQ-9-267,9,"Cancellation Reason Master (project_cancellation_reason with reason codes, approval and notes)",جديد,S14-List ↗,جديد — لم يُقيَّم
+REQ-9-268,9,"Cancellation Communication Log (mail_activity, communication_log, communication_type for cancellation notices)",جديد,S14-List ↗,جديد — لم يُقيَّم
+REQ-9-269,9,"Cancellation Request & Repricing Loop (Cancellation_Request, Cancel_Code, Fee_Pct, Bank_Account_Details, Check_Return_Ref, reprice old unit)",جديد,S14-List ↗,جديد — لم يُقيَّم
+REQ-10-270,10,"Module purpose: Terminate Reservations/Contracts for prolonged non-payment, with legal, financial, and unit reassignment handling.",مغطّى جزئياً,S15-List ↗,✅ Standard + Config
+REQ-10-271,10,Review of installment schedules (detect overdue),مغطّى جزئياً,S15-List ↗,✅ Standard + Integration
+REQ-10-272,10,"Dedicated Termination Screen (unit, customer, past-due, penalties)",مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-273,10,Unit Status → Legal Case if overdue >1 month,مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-274,10,Unit Status → Legal Released after payment,مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-275,10,Send Units to Legal Dept. (bulk or individual),مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-276,10,Termination Notice (email/print) with overdue + penalty,مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-277,10,Legal Action (hold payments/contracts/customers),مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-278,10,Unit Price update after termination (Blocked → Repriced),مغطّى بالكامل,S15-List ↗,✅ Standard
+REQ-10-279,10,Refund process (after penalty deductions),مغطّى بالكامل,S15-List ↗,✅ Standard
+REQ-10-280,10,AR Action for compensation/expenses,مغطّى جزئياً,S15-List ↗,⚠️ Integration
+REQ-10-281,10,"Termination Screen Fields (Unit, Customer, Past Due, Penalties, Periods)",مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-282,10,"Unit Statuses: Legal Case, Legal Released, Blocked from Termination.",مغطّى جزئياً,S15-List ↗,⚠️ Customization
+REQ-10-283,10,"Termination Overdue Detail (past_due_installments, penalty_amount, installment_schedule review, approval_date)",جديد,S15-List ↗,جديد — لم يُقيَّم
+REQ-10-284,10,"Termination Legal Case Tracking (legal_case_status, communication_log, attachment_ids for legal files)",جديد,S15-List ↗,جديد — لم يُقيَّم
+REQ-10-285,10,"Delinquency Threshold & Dunning Intervals (Delinquency_Threshold_Days, Dunning_Intervals, Legal_Case_Block auto-lock, Legal_Notice_1/2_Date)",جديد,S15-List ↗,جديد — لم يُقيَّم
+REQ-11-286,11,"Module purpose: Transfer ownership of units/contracts between customers with fees, payment handling, and record updates.",مغطّى جزئياً,S16-List ↗,✅ Standard + Config
+REQ-11-287,11,"Initiation from Expression of Interest (EOI), Reservation, Contract.",مغطّى بالكامل,S16-List ↗,✅ Standard
+REQ-11-288,11,"Dedicated Transfer Form (Old/New Customer, Fees)",مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-289,11,Check Wallet Handling (Cancel/Reallocate),مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-290,11,"Customer Actions (Add, Transfer, Remove) on records",مغطّى بالكامل,S16-List ↗,✅ Standard
+REQ-11-291,11,"Transfer Fees (Expression of Interest (EOI) free, Reservation/Contract with fees)",مغطّى جزئياً,S16-List ↗,⚠️ Config + Customization
+REQ-11-292,11,"Printing: ownership docs, maintenance diffs, annexes",مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-293,11,Cheque Replacement (new cheques),مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-294,11,Cheque Retention (customer keeps old cheques),مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-295,11,"Annexes (maintenance, delivery date updates)",مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-296,11,New Customer Search by mobile number,مغطّى بالكامل,S16-List ↗,✅ Standard
+REQ-11-297,11,"Internal components: Transfer Form, Annexes, Logs",مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-298,11,"Export to Finance: fees, check reallocations, ledger updates",مغطّى جزئياً,S16-List ↗,⚠️ Integration
+REQ-11-299,11,"Internal detail: fee logic, old/new customer linkage, print templates",مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-300,11,Workflow (steps 1–8),مغطّى جزئياً,S16-List ↗,⚠️ Partial
+REQ-11-301,11,Report: Ownership Transfer Log,مغطّى بالكامل,S16-List ↗,✅ Standard
+REQ-11-302,11,Report: Check Reallocation/Cancellation,مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-303,11,Automation: ownership update across records,مغطّى بالكامل,S16-List ↗,✅ Standard
+REQ-11-304,11,Automation: check wallet adjustment,مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-305,11,Automation: fee calculation via AR logic,مغطّى جزئياً,S16-List ↗,⚠️ Integration
+REQ-11-306,11,Linking to Expression of Interest (EOI)/Reservation/Contract,مغطّى بالكامل,S16-List ↗,✅ Standard
+REQ-11-307,11,Linking to Customer Management,مغطّى بالكامل,S16-List ↗,✅ Standard
+REQ-11-308,11,"Linking to Finance (fees, checks, ledger)",مغطّى جزئياً,S16-List ↗,⚠️ Integration
+REQ-11-309,11,"Linking to Legal (docs, annexes)",مغطّى جزئياً,S16-List ↗,⚠️ Customization
+REQ-11-310,11,"Integration with Microsoft Dynamics (ownership, customers, fees, docs)",مغطّى جزئياً,S16-List ↗,⚠️ Integration
+REQ-11-311,11,"Ownership Transfer Check Handling Detail (old_check_ids, new_check_ids, check_handling_option: Replace vs Retain, journal_id)",جديد,S16-List ↗,جديد — لم يُقيَّم
+REQ-11-312,11,"Ownership Transfer Maintenance & Annex Detail (maintenance_diff_attachment_id, annex generation, delivery date update)",جديد,S16-List ↗,جديد — لم يُقيَّم
+REQ-11-313,11,"Co-Owners 100% Rule & Check Reallocation Log (Co_Owners_100_Pct, Check_Reallocation_Log, Check_Decision Cancel/Reallocate, Legal_Attachments_Ref)",جديد,S16-List ↗,جديد — لم يُقيَّم
+REQ-12-314,12,Module purpose: Relocate customer from old unit → new unit with payment transfer,مغطّى جزئياً,S17-List ↗,⚠️ Partial
+REQ-12-315,12,Initiation via Open Ticket (Sales/Customer Care),مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-316,12,"Configuration Page/PDF (old/new unit, area, type, price, financials)",مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-317,12,"Email approval workflow (Sales Head, Finance, CEO)",مغطّى جزئياً,S17-List ↗,⚠️ Config + Customization
+REQ-12-318,12,Approval Cycle with rejection,مغطّى بالكامل,S17-List ↗,✅ Standard
+REQ-12-319,12,Revised Payment Schedule by Sales Ops,مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-320,12,Reserve New Unit linked to Old Unit Ref #,مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-321,12,Transfer Paid Amount based on Old Ref #,مغطّى جزئياً,S17-List ↗,⚠️ Integration + Customization
+REQ-12-322,12,"Forms: New Reservation Form, Relocation Form, Payment Schedule.",مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-323,12,"Internal components: Relocation Ticket, Revised Schedule, Attachments",مغطّى جزئياً,S17-List ↗,⚠️ Partial
+REQ-12-324,12,"Exported to Finance: old/new unit info, fees, revised schedule, transfer.",مغطّى جزئياً,S17-List ↗,⚠️ Integration
+REQ-12-325,12,"Internal detail: unit linkage, tracking, audit logs",مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-326,12,Workflow (steps 1–8),مغطّى جزئياً,S17-List ↗,⚠️ Partial
+REQ-12-327,12,Report: Relocation Request Status,مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-328,12,Report: Transferred Payments Report,مغطّى جزئياً,S17-List ↗,⚠️ Integration
+REQ-12-329,12,"Automation: ticket generation, config PDF, email notifications",مغطّى جزئياً,S17-List ↗,⚠️ Customization
+REQ-12-330,12,"Automation: auto-reserve new unit, transfer paid amount",مغطّى جزئياً,S17-List ↗,⚠️ Integration + Customization
+REQ-12-331,12,Linking: Customer Care/Sales → Reservation/Contract → Units,مغطّى بالكامل,S17-List ↗,✅ Standard
+REQ-12-332,12,Integration with Microsoft Dynamics,مغطّى جزئياً,S17-List ↗,⚠️ Integration
+REQ-12-333,12,"Relocation Fee & Approval Chain Detail (fee_amount, head_of_sales_approval_id, finance_approval_id, ceo_approval_id, approval_date)",جديد,S17-List ↗,جديد — لم يُقيَّم
+REQ-12-334,12,"Relocation Value Rule & Old Unit Post Status (Old_Unit_Relocation_Status, Old_Unit_Post_Status, Maintenance_Delta, Approval_SLA)",جديد,S17-List ↗,جديد — لم يُقيَّم
+REQ-13-335,13,Module purpose: Upgrade reserved/contracted unit → higher-priced unit,مغطّى جزئياً,S18-List ↗,⚠️ Partial
+REQ-13-336,13,Initiation via Open Ticket (Sales/Customer Care),مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-337,13,"Config Page/PDF (old/new unit, financials)",مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-338,13,"Email approval workflow (Sales, Finance, Customer Service)",مغطّى جزئياً,S18-List ↗,⚠️ Config + Customization
+REQ-13-339,13,Approval cycle with rejection,مغطّى بالكامل,S18-List ↗,✅ Standard
+REQ-13-340,13,"Revised Schedule by Sales Ops, sent to Finance",مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-341,13,Reserve new unit linked to old ref#,مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-342,13,Transfer of Paid Amount as down payment,مغطّى جزئياً,S18-List ↗,⚠️ Integration + Customization
+REQ-13-343,13,"New forms: Reservation Form, Upgrade Form, Payment Schedule",مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-344,13,Checks recalled/re-submitted (wallet handling),مغطّى جزئياً,S18-List ↗,⚠️ Integration
+REQ-13-345,13,Upgrade allowed for reserved/contracted units,مغطّى بالكامل,S18-List ↗,✅ Standard
+REQ-13-346,13,No cancellation fees on upgrade,مغطّى بالكامل,S18-List ↗,✅ Configurable
+REQ-13-347,13,Commission calculation on value difference,مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-348,13,Old unit canceled & marked Blocked – From Upgrade,مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-349,13,Notification to Pricing Dept for repricing old unit,مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-350,13,Backdated payment plan & rescheduling,مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-351,13,"Internal Components (records, revised schedule, upgrade form, journals, logs)",مغطّى جزئياً,S18-List ↗,⚠️ Partial
+REQ-13-352,13,"Finance Exports (fees, transfers, journals)",مغطّى جزئياً,S18-List ↗,⚠️ Integration
+REQ-13-353,13,Audit trail of changes,مغطّى بالكامل,S18-List ↗,✅ Standard
+REQ-13-354,13,Workflow: Draft → Ops Approval → Finance Approval → Done,مغطّى بالكامل,S18-List ↗,✅ Configurable
+REQ-13-355,13,"Report: Upgrade Request Status, Upgrade Fee, Upgrade Commission",مغطّى جزئياً,S18-List ↗,⚠️ Customization
+REQ-13-356,13,"Automation: ticket gen, config PDF, revised schedule, linking, transfers, journal entries.",مغطّى جزئياً,S18-List ↗,⚠️ Customization + Integration
+REQ-13-357,13,Linking with Reservation/Contract/Unit/Finance/Commission,مغطّى جزئياً,S18-List ↗,⚠️ Partial
+REQ-13-358,13,"Integration with MS Dynamics (unit, customer, finance transfers, fees, commissions)",مغطّى جزئياً,S18-List ↗,⚠️ Integration
+REQ-13-359,13,"Cross-Project Flag & Delta Commission Rule (Cross_Project_Flag, Delta_Commission_Rule, Old_Checks_Returned, New_Checks_Ref)",جديد,S18-List ↗,جديد — لم يُقيَّم
+REQ-14-360,14,"Module purpose: Downgrade to lower-priced unit, adjust financials & docs",مغطّى جزئياً,S19-List ↗,⚠️ Partial
+REQ-14-361,14,Initiation via Open Ticket (Sales/Customer Care),مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-362,14,"Config Page/PDF (old/new unit, downgrade fees)",مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-363,14,"Email approval workflow (Sales, Finance, Directors, CFO)",مغطّى جزئياً,S19-List ↗,⚠️ Config + Customization
+REQ-14-364,14,Approval cycle with rejection,مغطّى بالكامل,S19-List ↗,✅ Standard
+REQ-14-365,14,"Revised Schedule by Sales Ops, sent to Finance",مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-366,14,Reserve new unit linked to old ref#,مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-367,14,Transfer of Paid Amount (less fees & maintenance differences),مغطّى جزئياً,S19-List ↗,⚠️ Integration
+REQ-14-368,14,"New forms: Reservation, Downgrade, Payment Schedule",مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-369,14,"Checks recalled, new checks submitted",مغطّى جزئياً,S19-List ↗,⚠️ Integration
+REQ-14-370,14,"Downgrade requirements validation (≥50% unit value, dues paid, no early discount, no commission)",مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-371,14,Refund excess if paid > new unit price,مغطّى جزئياً,S19-List ↗,⚠️ Integration
+REQ-14-372,14,"CRM system checklist (docs, approvals, PDCs)",مغطّى جزئياً,S19-List ↗,⚠️ Manual/Custom
+REQ-14-373,14,"Signed docs: annex, reservation, new contract, PDC handling",مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-374,14,Price Confirmation: schedule must align with system,مغطّى بالكامل,S19-List ↗,✅ Standard
+REQ-14-375,14,BA repricing after downgrade (old unit status update),مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-376,14,"Internal Components (request record, revised schedule, downgrade form, fee accounts, audit trail)",مغطّى جزئياً,S19-List ↗,⚠️ Partial
+REQ-14-377,14,"Finance Exports (fees, transfers, refunds, journals)",مغطّى جزئياً,S19-List ↗,⚠️ Integration
+REQ-14-378,14,Audit trail of changes,مغطّى بالكامل,S19-List ↗,✅ Standard
+REQ-14-379,14,Workflow: Draft → Ops Approval → Finance Approval → Done,مغطّى بالكامل,S19-List ↗,✅ Configurable
+REQ-14-380,14,"Report: Request Status, Fee, Refund/Credit",مغطّى جزئياً,S19-List ↗,⚠️ Customization
+REQ-14-381,14,"Automation: ticket, config PDF, revised schedule, linking, transfers, journal entries, repricing notification.",مغطّى جزئياً,S19-List ↗,⚠️ Customization + Integration
+REQ-14-382,14,"Linking (Reservation, Contract, Unit Mgmt, Finance, BA)",مغطّى جزئياً,S19-List ↗,⚠️ Partial
+REQ-14-383,14,"Integration with MS Dynamics (unit, customer, fees, refunds, schedules)",مغطّى جزئياً,S19-List ↗,⚠️ Integration
+REQ-14-384,14,"Downgrade Form Attachment & Fee Detail (downgrade_form_attachment_id, fee_amount, approval chain IDs)",جديد,S19-List ↗,جديد — لم يُقيَّم
+REQ-14-385,14,"Downgrade Compliance Log & Min Paid Pct (Downgrade_Min_Paid_Pct, Downgrade_Compliance_Log, Commissions_Deduct, Created_Entries_Ref)",جديد,S19-List ↗,جديد — لم يُقيَّم
+REQ-15-386,15,Module purpose: Cancel 1+ units and transfer paid amounts to another unit (same client or first-degree relative),مغطّى جزئياً,S20-List ↗,⚠️ Partial
+REQ-15-387,15,"Eligibility Check (multiple active contracts, same owner/relative)",مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-388,15,"Financial Requirements (paid amounts must cover dues, pay difference if not)",مغطّى جزئياً,S20-List ↗,⚠️ Customization + Integration
+REQ-15-389,15,Unit Conditions (target unit free of penalties),مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-390,15,Merging Limit (max 2 → 1),مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-391,15,Bulk Deals Discount Recalculation,مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-392,15,Consolidation Fees (2.5% of cancel fee OR 1% of paid amount + commissions),مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-393,15,Cancellation After Merging Policy (fees only on remaining unit),مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-394,15,No Early Payment Discounts,مغطّى بالكامل,S20-List ↗,✅ Standard
+REQ-15-395,15,Original Unit Cancellation & Status update (Canceled Due to Consolidation),مغطّى جزئياً,S20-List ↗,⚠️ Partial
+REQ-15-396,15,Notification to Pricing for re-pricing,مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-397,15,Approval Process (Customer Service Manager → Finance → Executive Director),مغطّى بالكامل,S20-List ↗,✅ Configurable
+REQ-15-398,15,Assigning installments to unpaid dues,مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-399,15,"Internal Components (request form, calculation engine, approval workflow)",مغطّى جزئياً,S20-List ↗,⚠️ Partial
+REQ-15-400,15,"Finance Exports (fees, transfers, reconciliation, refunds, commissions)",مغطّى جزئياً,S20-List ↗,⚠️ Integration
+REQ-15-401,15,"Audit trails, communication logs",مغطّى بالكامل,S20-List ↗,✅ Standard
+REQ-15-402,15,Workflow steps (request → validation → approvals → new schedule → cancel old → reprice),مغطّى جزئياً,S20-List ↗,⚠️ Partial
+REQ-15-403,15,"Report: Summary, Canceled Due to Consolidation",مغطّى جزئياً,S20-List ↗,⚠️ Customization
+REQ-15-404,15,"Automation (eligibility checks, fees, status updates, pricing notifications, merging)",مغطّى جزئياً,S20-List ↗,⚠️ Customization + Integration
+REQ-15-405,15,"Linking (Contract, Unit, Pricing, Finance, Customer Service, Commissions)",مغطّى جزئياً,S20-List ↗,⚠️ Partial
+REQ-15-406,15,"Integration with MS Dynamics (requests, contracts, payments, unit status)",مغطّى جزئياً,S20-List ↗,⚠️ Integration
+REQ-15-407,15,"Consolidation Deduction Detail (cancellation_fee_deduction_type, cancellation_fee_percentage, deduction_details, consolidated_unit_ids)",جديد,S20-List ↗,جديد — لم يُقيَّم
+REQ-15-408,15,"Consolidation Revenue & Commission Handling (consolidation_revenue_account_id, commission_paid, consolidation_id linkage)",جديد,S20-List ↗,جديد — لم يُقيَّم
+REQ-15-409,15,"Consolidation Fee Formula & Clawback (Consolidation_Fee_Formula, Consolidation_Fee_Amount, Commission_Clawback_Ref, Branch_Visit_Date)",جديد,S20-List ↗,جديد — لم يُقيَّم
+REQ-16-410,16,Module purpose: Re-engage customer by reusing cancellation fees to create a new contract.,مغطّى جزئياً,S21-List ↗,⚠️ Partial
+REQ-16-411,16,"Tracking Unused Cancellation Fees (flag, link to details)",مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-412,16,"Fee Reuse Table (minimum value, cancellation value, reuse selection)",مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-413,16,New Contract marked as “Reinstatement” referencing old contracts.,مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-414,16,Eligibility Check (within defined period),مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-415,16,New Unit Selection,مغطّى بالكامل,S21-List ↗,✅ Standard
+REQ-16-416,16,Calculation of Fees & Down Payment,مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-417,16,Approval Process (Customer Service → Finance → CEO),مغطّى بالكامل,S21-List ↗,✅ Configurable
+REQ-16-418,16,System Updates (update canceled + new units),مغطّى جزئياً,S21-List ↗,⚠️ Partial
+REQ-16-419,16,"Internal Components (flags, fee reuse table, reinstatement form)",مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-420,16,"Exported to Finance (transfer of fee as down payment, ledger adjustments)",مغطّى جزئياً,S21-List ↗,⚠️ Integration
+REQ-16-421,16,"Audit trail, communication logs",مغطّى بالكامل,S21-List ↗,✅ Standard
+REQ-16-422,16,Workflow (request → eligibility → new unit → calc → approval → contract),مغطّى جزئياً,S21-List ↗,⚠️ Partial
+REQ-16-423,16,"Report: Reinstatement Status, Reusable Cancellation Fees",مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-424,16,"Automation (flag fees, calc down payment, update unit/contract, generate reinstatement contract)",مغطّى جزئياً,S21-List ↗,⚠️ Customization
+REQ-16-425,16,Linking (Cancellation/Termination → Reinstatement → Contract → Finance),مغطّى جزئياً,S21-List ↗,⚠️ Partial
+REQ-16-426,16,"Integration with MS Dynamics (requests, fees, payments, contracts)",مغطّى جزئياً,S21-List ↗,⚠️ Integration
+REQ-16-427,16,"Reinstatement Fee Usage Detail (cancellation_fee_unused, cancellation_fee_used, is_reinstated flag, original_contract_ids)",جديد,S21-List ↗,جديد — لم يُقيَّم
+REQ-16-428,16,"Reinstatement Eligibility Period & General Ledger (GL) Posting (Reinstatement_Eligibility_Period, Reinstatement_GL_O, Eligible_Fee_Balance, Applied_Down_Payment)",جديد,S21-List ↗,جديد — لم يُقيَّم
+REQ-17-429,17,"Module purpose: Register, manage, contract brokers & ambassadors; calculate & pay commissions.",مغطّى جزئياً,S22-List ↗,✅ Standard + ⚠️ Extensions
+REQ-17-430,17,"Broker Registration (front desk entry, approval, docs upload, notifications)",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-431,17,Broker Association with Leads,مغطّى بالكامل,S22-List ↗,✅ Standard
+REQ-17-432,17,"Broker Contract Creation (all contract fields, annexes, signatories, IDs, etc.)",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-433,17,"Contract Approval Workflow (multi-step, HOS → Ops → Finance → CEO)",مغطّى بالكامل,S22-List ↗,✅ Configurable
+REQ-17-434,17,"Broker Commission Configuration (classification, ranges, fixed/variable, targets)",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-435,17,Automated Commission Calculation,مغطّى بالكامل,S22-List ↗,✅ Standard
+REQ-17-436,17,"Promotional Incentives (time-limited commission changes, annex approval cycle)",مغطّى جزئياً,S22-List ↗,⚠️ Customization
+REQ-17-437,17,"Automated Invoice Generation (partial invoices, status tracking)",مغطّى جزئياً,S22-List ↗,⚠️ Integration
+REQ-17-438,17,Commission Eligibility (trigger only after contract signed & down payment collected),مغطّى بالكامل,S22-List ↗,✅ Standard
+REQ-17-439,17,"Claim Processing (manual claims, finance adjustments)",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-440,17,"Payment Issuance (cheques, e-invoice, notifications)",مغطّى جزئياً,S22-List ↗,⚠️ Integration
+REQ-17-441,17,"Ambassador Creation (light profile, contract validity check)",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-442,17,"Broker Registration Without System Entry (uncontracted, checked at reservation)",مغطّى جزئياً,S22-List ↗,⚠️ Customization
+REQ-17-443,17,"Broker Renewal & Adjustments (contract extension, reset targets)",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-444,17,Tax ID & Payment Certificate fields,مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-445,17,Retroactive Commission Adjustments,مغطّى جزئياً,S22-List ↗,⚠️ Customization
+REQ-17-446,17,"Internal Components (broker profile, contract records, commission structures, document storage, performance metrics)",مغطّى جزئياً,S22-List ↗,✅ Standard + ⚠️ Extensions
+REQ-17-447,17,"Exported to Finance (commissions, invoices, bank account, tax, Accounts Receivable / Accounts Payable (AR/AP) linkage)",مغطّى جزئياً,S22-List ↗,⚠️ Integration
+REQ-17-448,17,Workflows (registration → approval → contract → lead association → commission → claim → payment),مغطّى بالكامل,S22-List ↗,✅ Standard
+REQ-17-449,17,"Report: Broker Performance, Commission Due/Paid, Contract Status, Incentive Report.",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-450,17,"Automation (emails, commission calc, invoice gen, annex workflows, retroactive adj.)",مغطّى جزئياً,S22-List ↗,⚠️ Partial
+REQ-17-451,17,"Linking (Leads, Contracts, Sales Commission, Finance, HR)",مغطّى بالكامل,S22-List ↗,✅ Standard
+REQ-17-452,17,"Integration with Dynamics (master data, contracts, commissions, payments)",مغطّى جزئياً,S22-List ↗,⚠️ Integration
+REQ-17-453,17,"Broker Commercial Register & Contact Detail (commercial_register_number, broker_email, broker_phone, broker_code, broker_documents)",جديد,S22-List ↗,جديد — لم يُقيَّم
+REQ-17-454,17,"Broker Claim Detail (claim_id, claim_date, approved_amount, activity_start_date for commission claim)",جديد,S22-List ↗,جديد — لم يُقيَّم
+REQ-17-455,17,"Annual Contract 12/31 Rule & Client Interest Lock (CIL) Activation (Annual_Contract_12_31_Rule, Accept_CIL, Broker_Contract_Record, Broker_Delivered)",جديد,S22-List ↗,جديد — لم يُقيَّم
+REQ-17-456,17,"UW Brokers record fields: Name * (company name in English), Commercial Register Name * (Arabic name from commercial register), Code, Classification (Corporate), Email, Tax ID Number *, Commercial Register * (register number), Commercial Register Date, Commercial Register Governorate, Activity Start Date *, Broker Signer, Broker Signer Phone, Contact Person *, Phone, Tax/Contact Name, Tax/Contact Phone, Owner * (responsible Sales if not Open), Sr. Manager, Manager, Director, Valid * Yes/No, Location (Local), Branches (number of branches), No Of Sales, Parent Broker, Accept CIL * Yes/No, Team * O Team",جديد,S22-List ↗,جديد — لم يُقيَّم
+REQ-17-457,17,"UW Broker Contracts (example BC-162) fields: Name (BC-162), Start Date *, End Date * (all contracts end at year end 12/31/YYYY), Contract Name * (Arabic), Address * (commercial register address in Arabic), Signer * (authorized signatory), Signer ID * (national ID), Signer Position * (e.g., مدير), Owner *, Broker *, Exception *, Contract Signed *, Sign Date *, Contract Ready *, Delivered *, Delivered Date, Active *, Contract Location, Agency ID, Contract Yearly on, annexes tracking (Annexes Signed, Annexes Ready on, Annexes Finally on, Annexes Delivered); report: Run Report > BrokerContract (عقد اتفاق على تسويق وحدات) (year-end 31/12/YYYY — 12/31/YYYY)",جديد,S22-List ↗,جديد — لم يُقيَّم
+REQ-17-458,17,"Broker Claims & Incentives rules: commission is NOT paid at contracting (5% On the spot), but paid when customer collection reaches 10% of unit value; standard commission rate is 4% of sale price; current implementation tracks via Broker Claim and Incentive Claim fields inside UW Contract (switching to Yes shows claim date automatically) with stamped claim file and calculation file (-Cal.pdf) attached in Notes until developer completes full Claims automation in the system",جديد,S22-List ↗,جديد — لم يُقيَّم
+REQ-18-459,18,"Module purpose: Define, calculate, manage commission payouts for internal hierarchy.",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-460,18,"HR Module Config (sales hierarchy, reporting, hire/resign dates)",مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-461,18,Sales Swap Process (deal reassignment with approvals),مغطّى جزئياً,S23-List ↗,⚠️ Customization
+REQ-18-462,18,"Contract Sales Ownership (splits, shared deals, auto calc)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-463,18,"Commission Type Matrix (variable, fixed, incentive, referral, operational)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-464,18,"Formula Engine (base rate, source rate, target multiplier, payment terms, exceptions)",مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-465,18,"Layer Assignment (sales, manager, director, HoS)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-466,18,"Target-linked Rules (rate adjustment by % achievement, probation rules)",مغطّى جزئياً,S23-List ↗,⚠️ Customization
+REQ-18-467,18,"Commission Restrictions (resignation, unsigned, down payment not collected, forfeiture)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-468,18,Approval Cycle (Sales Ops → Manager → Director → Finance → HR),مغطّى بالكامل,S23-List ↗,✅ Configurable
+REQ-18-469,18,"Dues Determination (roles, types, variable/fixed)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-470,18,Add/Remove Commission Receivers,مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-471,18,"Commission Logs (audit of approvals, payments)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-472,18,Resigned Sales HR Log,مغطّى جزئياً,S23-List ↗,⚠️ Customization
+REQ-18-473,18,Lead-based flat commission for managers,مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-474,18,Channel/Source-based differentiation,مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-475,18,Project-based commission (active/not active),مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-476,18,Payment terms-based levels (active/not active),مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-477,18,Upgrade Commission (on value difference),مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-478,18,No commissions on downgrades,مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-479,18,Consolidation recalculation / forfeiture,مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-480,18,"Internal Components (commission tables, source rules, targets, forfeits)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-481,18,"Exported to Finance (payouts, accruals, exceptions)",مغطّى جزئياً,S23-List ↗,⚠️ Integration
+REQ-18-482,18,Workflow (contract signed → eligibility → calc → approvals → finance → HR),مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-483,18,"Report: Statement, Target vs. Achievement, Accrual, Audit Log, Resigned Sales.",مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-484,18,"Automation (calc, assignment, revocation, alerts, notifications)",مغطّى بالكامل,S23-List ↗,✅ Standard
+REQ-18-485,18,"Linking (HR, Contracts, Leads, Brokers, Finance, Upgrades/Downgrades/Consolidation)",مغطّى جزئياً,S23-List ↗,⚠️ Partial
+REQ-18-486,18,"Integration with Dynamics (sales hierarchy, rules, payouts, accruals, payroll)",مغطّى جزئياً,S23-List ↗,⚠️ Integration
+REQ-18-487,18,"Commission Calculation Basis Detail (calculation_basis, calculation_date, channel_rate, commission_percentage)",جديد,S23-List ↗,جديد — لم يُقيَّم
+REQ-18-488,18,"Commission Forfeiture & Exception Tracking (commission_forfeited, commission_exception, commission_due vs commission_paid)",جديد,S23-List ↗,جديد — لم يُقيَّم
+REQ-18-489,18,"Commission Trigger & Clawback Rules (Commission_Trigger, Clawback_Rules, Commission_Logs, Bank_Run_Batch_ID)",جديد,S23-List ↗,جديد — لم يُقيَّم
+REQ-18-490,18,"Calculation: Broker Commission = Final Unit Price × Commission % (e.g., 1,000,000 × 4% = 40,000) and is due for payment when actual collection reaches 10% of unit value; Final Price = Unit Price Before Disc − (Offer + Cash + NPV + Xception Discounts) (e.g., 61,425,000 − 425,000 = 61,000,000)",جديد,S23-List ↗,جديد — لم يُقيَّم
+REQ-19-491,19,Module purpose: Manage end-to-end leasing lifecycle (screening → MOU → lease → reporting),مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-492,19,Leasing Lead Screening (status progression),مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-493,19,"Preleasing Inventory (Mall name, leasable area, occupancy, GOP, Cash Flow)",مغطّى جزئياً,S24-List ↗,❌ Not Standard
+REQ-19-494,19,"Rental Units Inventory (rent price/m², maintenance, status, tenant, reservation/contract date)",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-495,19,"MOU Module (trade name, permitted use, lease term, handover date, rent commencement, fit-out, charges, status workflow)",مغطّى جزئياً,S24-List ↗,❌ Not Standard
+REQ-19-496,19,MOU Approval Workflow (multi-dept),مغطّى جزئياً,S24-List ↗,❌ Not Standard
+REQ-19-497,19,"Finance Module Calculations (basic rent, % rent, CAFC, utilities, deposits, guarantees)",مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-498,19,"Financial Liabilities (penalties, damages, early termination)",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-499,19,"Additional Considerations (VAT, insurance, licensing, etc.)",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-500,19,"Tenant Portal (contract info, pay rent, forums)",مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-501,19,Lease Requests Management,مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-502,19,"Contract Fields (Arabic/English, detailed lease data)",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-503,19,"Internal Components (records for leasing leads, inventory, MOU, contract, financial formulas)",مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-504,19,"Exported to Finance (all rent calculations, deposits, penalties, VAT)",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-505,19,"Occupancy/Profit Reporting (Occupancy Rate, Dept Profit, Cash Flow)",مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-506,19,"Due/Received Rent Reports, Expiration/Renewal Reports",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-507,19,"Automation (status updates, rent & charge calc, alerts)",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-508,19,"Linking (Project Model, Units, Leads, Finance, Tenants)",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-509,19,Integration with Dynamics 365,مغطّى جزئياً,S24-List ↗,⚠️ Integration
+REQ-19-510,19,"Turnover Rent (e.g., Net Sales %)",مغطّى جزئياً,S24-List ↗,❌ Not Standard
+REQ-19-511,19,Predefined Industry / Use Lists,مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-512,19,Detailed Tenant Requirements in Lead,مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-513,19,Expenses Report (Leasing),مغطّى جزئياً,S24-List ↗,⚠️ Partial
+REQ-19-514,19,"Extra Legal Clauses (Enforceability, Confidentiality, Minimum Opening Hours, Condition of Premises)",مغطّى جزئياً,S24-List ↗,❌ Not Standard
+REQ-19-515,19,"Financial Account Configs for CAM, utilities, etc.",مغطّى بالكامل,S24-List ↗,✅ Standard
+REQ-19-516,19,"Leasing GOP & Cash Flow Calculation (gop_computed, total_area_computed, occupied_indoor, outdoor_actual_income)",جديد,S24-List ↗,جديد — لم يُقيَّم
+REQ-19-517,19,"Leasing Fit-Out & Charges Detail (fit_out, contractual_marketing_charge, other_expenses, cash_paid_for_land)",جديد,S24-List ↗,جديد — لم يُقيَّم
+REQ-19-518,19,"Leasing Owner Income Detail (owners_income_before_depreciation, indoor_area, outdoor_area, outdoor_permissions)",جديد,S24-List ↗,جديد — لم يُقيَّم
+REQ-19-519,19,"MOU Prelease Cycle & Mall Ops (MOU, Preleasing, Base_Rent, CAFC_Fee, Deposit_3m, Fit_out_Days, Handover_Date, Lease_Renewal_Alert, Assigned_Tech)",جديد,S24-List ↗,جديد — لم يُقيَّم
+REQ-20-520,20,Unified Ticket Creation (across customer requests),مغطّى جزئياً,S25-List ↗,⚠️ Partial
+REQ-20-521,20,"Ticket Content (customer, unit details, financial info, PDF generation)",مغطّى جزئياً,S25-List ↗,⚠️ Partial
+REQ-20-522,20,"Ticket Status Workflow (Open → Approved → Closed, etc.)",مغطّى بالكامل,S25-List ↗,✅ Standard
+REQ-20-523,20,Audit Trail / Logs,مغطّى بالكامل,S25-List ↗,✅ Standard
+REQ-20-524,20,"Unit Status Impact (e.g., Blocked for Upgrade)",مغطّى جزئياً,S25-List ↗,❌ Not Standard
+REQ-20-525,20,Sales Operations Approvals & Actions,مغطّى جزئياً,S25-List ↗,⚠️ Partial
+REQ-20-526,20,"Finance Integration (refunds, transfers, journal entries)",مغطّى جزئياً,S25-List ↗,❌ Not in Helpdesk
+REQ-20-527,20,Legal Escalations,مغطّى جزئياً,S25-List ↗,⚠️ Partial
+REQ-20-528,20,"Ticket Assignment & Service Level Agreement (SLA) Tracking (assigned team, Service Level Agreement (SLA) due date, escalation level, reopen count)",جديد,S25-List ↗,جديد — لم يُقيَّم
+REQ-20-529,20,"Ticket Financial Impact Linkage (linked reservation/contract, financial amount, Finance notification status)",جديد,S25-List ↗,جديد — لم يُقيَّم
+REQ-20-530,20,"Financial Impact Matrix & CSAT (Financial_Impact_Matrix, Financial_Impact_Amount, CSAT_Score, Escalation_Level, Actor_ID)",جديد,S25-List ↗,جديد — لم يُقيَّم
+REQ-21-531,21,"Inbound & Outbound Call Handling (IVR, dialer, campaigns)",مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-532,21,"Automatic Call Logging (timestamp, duration, agent ID, call type)",مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-533,21,Customer Identification (screen popup on call),مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-534,21,"Link Calls to CRM system Records, Leads, or Tickets",مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-535,21,Notes/Outcomes added to call logs,مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-536,21,"Call Transfer across departments (CRM system, Sales, Finance, Legal)",مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-537,21,"Complaint Tracking (severity, escalation, Service Level Agreement (SLA))",مغطّى جزئياً,S06-List ↗,⚠️ Partial (via Helpdesk)
+REQ-21-538,21,"CRM system Integration (update interaction history, lead status)",مغطّى جزئياً,S06-List ↗,⚠️ Partial
+REQ-21-539,21,Sales Integration (distribute leads from calls),مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-540,21,Finance Integration (collections/refunds calls),مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-541,21,"Performance Reports (call volume, AHT, service level, call outcomes, complaints)",مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-542,21,"Automation (auto-log calls, auto-ID customer, auto-notifications, auto-lead distribution)",مغطّى جزئياً,S06-List ↗,❌ Not Covered
+REQ-21-543,21,"Manage Outbound Campaign, including campaign list, campaign purpose, filter criteria, campaign approval, campaign closure.",جديد,S06-List ↗,جديد — لم يُقيَّم
+REQ-21-544,21,"Call Outcome & Follow-up Classification (call outcome codes, follow-up needed, complaint flag, lead linkage status)",جديد,S06-List ↗,جديد — لم يُقيَّم
+REQ-21-545,21,"Call Center Performance Metrics (conversion rate, response time, customer satisfaction CSAT, call volume)",جديد,S06-List ↗,جديد — لم يُقيَّم
+REQ-21-546,21,"E.164 Caller Lookup & Outcome Codes (Caller_Phone_E164, E164_Caller_Lookup, Call_Outcome_Codes, Complaint_Severity, Escalation_Matrix)",جديد,S06-List ↗,جديد — لم يُقيَّم
+REQ-22-547,22,"Module purpose: Define fees at project level, allow unit-level override, calculate and post fees on financial events with settlement.",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-548,22,"Fee Setup at Project Level (fee groups: Cancellation & Finishing, Late & Penalties, Upgrade/Downgrade/Transfer, Consolidation, Other) with percentage, basis, ledger and account per fee.",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-549,22,"Unit-Level Fee Override with Customize Button (is_overridden flag, override audit log, no internal approval to post — calculation itself is approval)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-550,22,"Fee Calculation on Financial Event (calculate fee on Expression of Interest (EOI)/Reservation/Contract/Cancellation event, link to event record)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-551,22,"Fee Journal Posting & Settlement (post journal to mapped account, settlement status Assessed/Paid, reconciliation)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-552,22,"Bank Transfer Number Verification Before Saving Payment (bank_transfer_number uniqueness across account_payment and project_eoi_payment, block save on duplicate with error)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-553,22,"Fee Account Mapping per Project Company (admin_cancel_fees_account_id, admin_cancel_fees_pct, admin_cancel_fees_basis, admin_cancel_fees_journal_id, cancel revenue accounts)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-554,22,"Late & Penalty Fee Rules (late fee percentage, grace days, penalty journal, overdue trigger)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-555,22,"Upgrade / Downgrade / Transfer Fee Rules (fee per transfer type, basis and account)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-556,22,"Consolidation Fee Rules (consolidation fee basis, percentage, revenue account)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-557,22,"Report: Fee Assessment by Project/Unit/Event, Fee Settlement Status, Override Audit Report.",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-558,22,"Automation: Auto fee calculation on event, auto journal posting, auto transfer-number duplicate check, auto settlement status update.",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-559,22,"Integration with Finance/ERP system: fee journals, settlement reconciliation, cancellation revenue posting.",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-560,22,Workflow: Fee Setup → Account Mapping → Validation → Ready → Override (if needed) → Event Calculation → Posting → Settlement,جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-561,22,"General Ledger (GL) Timing Policy & Fee Calculation Log Snapshot (General Ledger (GL) Timing Policy, Fee_Calculation_Log with Calc_ID, Basis_Amount, Applied_Pct, Calculated_Fee, Snapshot_Timestamp)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-22-562,22,"Flexible Finance Approval Permissions (Sales Ops Managed, Flexible Finance Approval — no rigid role codes, Account/Journal filtered by accounting company)",جديد,S03-List ↗,جديد — لم يُقيَّم
+REQ-23-563,23,"Module purpose: Create payment plans from template to contract, validate and auto-calculate, assign to units, reschedule with Extended Net Present Value (XNPV)/LOI calculation.",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-564,23,"Payment Plan Template Creation (project_payment_schedule: name, project_id, is_template, down_payment_percentage, delivery_percentage, discount_percentage, maintenance_percentage, num_years)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-565,23,"Payment Plan Lines (project_payment_schedule_line: installment_number, installment_type, due_date, amount, schedule_id)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-566,23,"Validation & Auto-Calculate (validate percentages sum to 100%, auto-calculate installment amounts and due dates)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-567,23,"Assign Plan to Units — Individual or Bulk (assign template to one unit or bulk units, with plan comparison)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-568,23,Finance Approval for Plan Before Assignment (plan must be approved by Finance before assigning to units),جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-569,23,"Rescheduling with Extended Net Present Value (XNPV) and LOI Calculation (reschedule plan, calculate Extended Net Present Value (XNPV), LOI percentage, compare old vs new plan)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-570,23,"Plan Status Lifecycle (DRAFT → PROPOSED → APPROVED → ASSIGNED → ACTIVE, with rejection handling)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-571,23,"Plan Comparison (compare two plans side by side: amounts, dates, Extended Net Present Value (XNPV), LOI)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-572,23,"Report: Plans by Status, Plan Assignment Log, Rescheduling Log, Extended Net Present Value (XNPV)/LOI Report.",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-573,23,"Automation: Auto installment calculation, auto due-date generation, auto Extended Net Present Value (XNPV)/LOI, auto assignment log.",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-574,23,"Integration with Finance/ERP system: plan amounts, rescheduling journals, LOI posting.",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-575,23,Workflow: Template → Validation → Finance Approval → Assignment → Activation → Rescheduling (if needed),جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-576,23,"Extended Net Present Value (XNPV) Engine & Dynamic Discounts (Discount_Rate_XNP, Discount_Negative_Pct, DownPayment_Installment_100_Pct, Assigned_Payment_Plan_ID)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-577,23,"Plan Simulation & Comparison (simulate plan, compare old vs new, Active_Plan_Filter)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-578,23,"System architecture: Sales module with Extensions (38+ entities) — payment plan setups, Payment Plan Details, Payments Plan Units, Overseas Plans; 18+ main/sub screens (List Views, Forms, Wizard, SSRS/PDF reports)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-579,23,"Payment plan setups list views: Active payment_plan_setups (Name, Created On) and Inactive payment_plan_setups (via DEACTIVATE button — disappears automatically from Unit Offer and cannot be used in new bookings); toolbar: + ADD PLAN (opens Wizard), + NEW, EXPORT TO EXCEL, IMPORT DATA, RUN REPORT",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-580,23,"Payment Plan Wizard (new_PaymentPlanSetup) — 7 sections in one screen: GENERAL (Name * unique, Years *, Months 0-11, Payment Interval * MONTHLY/QUARTER/SEMI ANNUAL/ANNUAL, Maintenance %, Parking, Storage), DOWN PAYMENTS (Percentage, Months After Previous, Add Down Payment, Counts as Interval), CONTRACT PAYMENTS (Percentage, Add Contract Payment), INSTALLMENTS (Percentage, Repeat Count, Custom Offset, Add Installment), BULK INSTALLMENTS (Specific Date / Month Offset, Percentage, Date, Add Bulk Installment), MAINTENANCE CONFIGURATION (locked until Main Payments reach 100%; Specific Date vs Specific Intervals with Auto Calculate, Total/Used/Remaining, Interval Number, Percentage, Custom Months Offset, Add Interval), PAYMENT PLAN PREVIEW (VALID/INVALID badge, Main Payments 100.00%, Maintenance 10.00%, Auto Calculate On/Off with AUTO badge, 9-column preview table, summary, Create Payment Plan button)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-581,23,"Payment Plan Wizard validation rules: (1) Total Main Payments must equal exactly 100.00%; (2) Number of intervals must match duration (e.g., 10 years QUARTER = 40 intervals); (3) If Maintenance % entered, it must be fully distributed (Remaining = 0.00%); error messages: 'Total percentage must equal 100%', 'Number of intervals must equal [Years × Intervals/Year]', 'Maintenance should have valid values when maintenance percentage is provided'",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-582,23,"Payment Plan Setup Record fields: Name *, Payment Term, Years, Months, Owner *, new_originalprice, Finance Approved? (Yes/No); sub-grid Payment Plan Details (Year, Installment, Name *); workflow: Sales Operations creates plan, Finance reviews dates/percentages then sets Finance Approved? = Yes and saves; DEACTIVATE via command bar with Confirm Deactivation dialog moves to Inactive",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-583,23,"Payments Plan Units linking (plan appears in price offers only after linking to units): Individual — from plan record > v > Payments Plan Units > ADD NEW (Name shown in booking/contract, Unit * by code lookup, Payment Plan Setup * auto-filled, Owner *); Mass assignment for whole project — filter UW Units by project > EXPORT TO EXCEL to get Unit Codes, then Payments Plan Units > IMPORT DATA > Download Template (Payments Plan Units.xlsx: Name, Unit, Payment Plan Setup, Owner), paste codes, put exact plan name in Name and Payment Plan Setup, IMPORT DATA (Choose File > Next > Next > Submit)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-584,23,"Calculation: Main Payments % = Sum Down Payments % + Sum Contract Payments % + Sum Installments % + Sum Bulk % = 100.00%; Intervals Count = Years × Intervals per Year + Months factor (e.g., 10 years × 4 QUARTER = 40 installments); Auto Calculate = (100% - manually entered %) / remaining intervals (e.g., (100%-45%)/(40-15) = 55%/25 = 2.20% per installment); Date Preview = Contract/Print Date + Month Offset; Maintenance % = Sum Maintenance Intervals % = Maintenance % in GENERAL (Remaining = 0.00%)",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-23-585,23,"Bulk Assign improvement: instead of exporting units Excel, downloading empty Payments Plan Units template, copying codes, and re-uploading via Import Data, add Assign to Project / Bulk Assign Units tool inside Payment Plan Setup screen to select project and target unit statuses (Available, Un-Released, etc.) and perform linking automatically at database level with one click with duplication prevention",جديد,S04-List ↗,جديد — لم يُقيَّم
+REQ-24-586,24,Module purpose: Manage marketing campaigns and auction/bidding for units with CEO approval cycle to activation.,جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-587,24,"Campaign Creation (campaign name, project, target units, start/end date, budget, responsible team)",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-588,24,"Campaign Approval Cycle (Sales → Marketing → Finance → CEO → Active, with rejection return)",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-589,24,"Auction / Bidding Setup (auction units, starting price, increment, duration, participants)",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-590,24,"Auction Bidding & Winner Determination (bid recording, highest bid, winner selection, tie handling)",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-591,24,"Campaign Budget & Project Budget Tracking (campaign budget vs actual spend, project budget, supplier invoice, closure)",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-592,24,"Campaign Performance Reporting (leads generated, conversion, cost per lead, auction results)",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-593,24,"Automation: Auto campaign status on dates, auto auction closing, auto winner notification.",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-594,24,"Integration with Leads & Call Center: campaign leads routing, auction winner to Sales.",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-595,24,Workflow: Campaign Draft → Approvals → CEO Activation → Execution/Auction → Closure,جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-24-596,24,"Campaign Budget vs Project Budget & Vendor Invoices (Campaign_Budget_Structure, Budget_Approval_Thresholds, Campaign_Vendor_Invoice, Actual_Spend, Channel_Codes)",جديد,S05-List ↗,جديد — لم يُقيَّم
+REQ-25-597,25,"Module purpose: Manage customer record after lead conversion, support multiple customers/parties on one record, create legal record from lead.",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-598,25,"Customer Record Controls (customer_type, is_company, has_multiple_customers, parent_id for company/individual hierarchy)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-599,25,"Lead to Customer Conversion (convert qualified lead to customer, inherit data, keep lead history)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-600,25,"Multi-Customer / Multi-Party Handling (customer_ids on Expression of Interest (EOI)/Reservation/Contract, add/remove party by stage, ownership share per party)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-601,25,"Customer Identity Documents (national_id, id_number, passport_number, passport_image, card_number, country_id, state_id)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-602,25,"Legal Record Creation from Lead/Customer (legal record with Commercial Registration (CR), Tax ID, WHT/VAT certificates, bank details)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-603,25,"Customer Record Views (customer profile, linked units/contracts, payment history, documents, communication log)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-604,25,"Report: Customer Classification, Multi-Party Records, Legal Record Completeness.",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-605,25,"Automation: Auto customer code, auto identity validation, auto multi-party share validation to 100%.",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-606,25,"Integration with Finance/ERP system: customer master sync, bank details, tax data.",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-607,25,Workflow: Lead → Qualification → Customer Record → Multi-Party Setup → Legal Record → Active Customer,جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-608,25,"CUST Legal Conversion & Identity Verification (CUST conversion, Customer_Code, Country_Lookup, Account_Bank_Overseas, Alternative_Contact, Auto_Assign_Owner)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-25-609,25,"UW Customers creation: from inside Lead record (in Closing status) > v > UW Customers > ADD NEW UW CUSTOMER (popup links customer automatically to lead in Originating Lead field and transfers contact/source data); New UW Customer Form — 10 sections: Client Information (Owner *, Customer Code auto on save e.g., CUST-10,347, Name * English, Customer Type Individual/Company, Arabic Name *, Gender * Male/Female, Nationality * lookup, Religion, Second Nationality, National ID * accepts combined national ID/passport format e.g., 29212101401085 / A3086805, Issue date *, Place of Issue, Birth Date, Originating Lead auto, Account Number, Account Bank for Overseas/bank transfers), Contact Information (Home Phone, Email *, Contact Address * in Arabic matching ID to print in contract, Contact Country, City, Compound), Contact Mobile Information (Mobile *, Mobile 2, Mobile 3, Mobile Updated), Mailing Address (Mailing Address for CRM/Collection/Legal, Mailing Country, Mailing Governorate, Mailing District), Employment Information (Employer, Company Name, Position, Employment Type, Industry, Company Phone), Alternative Contact Information (Alternative Name, Relationship with Client, Alternative Mobile Country, Alternative Mobile), Source and Channel (Source *, Source Type *, Channel *, Channel Type *, Walkin Location), General (Purchased Units, Comm. Method, Occupation), Call Center Info (Call Center Contact, Contact Status, Contacted By, ID Correct, CorrectMobile, Call Center Agent, Date Contacted, Email updated, Contacted on, District Lookup, Welcome Call Status), Leads sub-grid (all leads linked to this customer)",جديد,S08-List ↗,جديد — لم يُقيَّم
+REQ-26-610,26,"Module purpose: Mobile field day for sales reps — attendance to offer to request, broker visits, field exceptions, with geofence and One-Time Password (OTP) verification.",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-611,26,"Mobile Login & Attendance Check-In (check_in_time, branch attendance, geofence verification, is_site_on_verified)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-612,26,"Mobile Lead & Expression of Interest (EOI) Handling (view assigned leads, create Expression of Interest (EOI) request, Expression of Interest (EOI) unit preferences, freeze reason)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-613,26,"Mobile Broker Field Visit (re_brmfieldvisit: documented broker visit with photos, GPS, visit outcome)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-614,26,Mobile Site Exceptions Handling (re_exception: site exception recording with photos and follow-up),جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-615,26,"Mobile Customer Priority Fixing Before Allocation (re_customer priority, deal classification before allocation)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-616,26,Manage Mobile — Distribution (re_distributionauditlog: distribute management quota to reps by capacity).,جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-617,26,"Mobile Commission View (re_commission: rep commission view, target vs achievement)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-618,26,"Mobile Offline & Sync (offline capture, sync on reconnect, conflict handling, audit log)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-619,26,"Report: Field Day Report (visits, EOIs, conversions, attendance compliance)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-620,26,"Automation: Auto attendance log, auto visit documentation, auto sync, auto notifications.",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-621,26,"Integration with CRM system Core: leads, Expression of Interest (EOI), broker, commission sync (no direct financial execution from phone)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-622,26,Workflow: Attendance → Assigned Leads → Visit/Offer → Expression of Interest (EOI) Request → Follow-up → Sync,جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-26-623,26,"Geofence Check-In & Anti-Mock Controls (Checkin_100m_Valid, Anti_Mock, BRM_100m, BRM_Visit_Controls, Broker_Rating_1_5, Draft_Pref)",جديد,S26-List ↗,جديد — لم يُقيَّم
+REQ-27-624,27,"Module purpose: Customer self-service — view units, sign Expression of Interest (EOI), verify payment before seat issuance, pay installments, request deferral, track attendance and allocation.",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-625,27,"Customer Mobile Login & My Units (login, view contract, schedule, delivery, documents, balance and receipts)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-626,27,"Expression of Interest (EOI) Signing & Payment Verification Before Seat Issuance (eoi_number, eoi_payment, is_form_signed, merchant_order_id, queue_rank)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-627,27,"Identity Matching Before Unit Exposure (identity verification before showing units, deal_classification)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-628,27,"Installment Payment & Deferral Request from Financial Center (pay installment, request deferral, broadcast messages)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-629,27,"Attendance Broadcast & Allocation Confirmation (attended_at, attendance_status, allocation log, slot confirmation)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-630,27,"Seriousness Response & Seat Invalidation (re_allocationlog, seat invalidation on non-serious response)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-631,27,Customer Requests via Ticket (create ticket: cancellation/termination/transfer/upgrade/downgrade/consolidation/reinstatement/rescheduling),جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-632,27,"Report: Customer Payment History, Request Status, Allocation History",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-633,27,"Automation: Auto payment verification, auto seat issuance after verification, auto notifications (SMS/Push)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-634,27,"Integration with CRM system Core & Payment Gateway: payment verification server-side, no direct approval from phone.",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-635,27,Workflow: Login → My Units → Request/Sign → Payment Verification → Seat/Allocation → Result Notification,جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-27-636,27,"One-Time Password (OTP)/Biometric Login & Row-Level Security (RLS) Views (Auth_Method One-Time Password (OTP)/Biometric, Customer_App_Session, Device_Token, Hidden_Fields_Rule, Limited_Tenant, M23_Ticket_Sync)",جديد,S27-List ↗,جديد — لم يُقيَّم
+REQ-28-637,28,"Module purpose: Configuration registry — define how records are created, who sees them and when they move; pending tasks inbox with re-request and closure.",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-638,28,Configuration Key Lifecycle (request change → classify key → check impact → owner approval → escalate if over financial limit → publish with effective date → published & reversible),جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-639,28,"Configuration Impact Check (affected modules, screens, reports, tests required before approval)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-640,28,"Pending Task Creation (task inbox: assigned task, queue, due date, linked record, re-request and closure)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-641,28,"Task Assignment & Follow-up (assign task, Service Level Agreement (SLA), reminder, escalation, closure with result)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-642,28,"General Ledger (GL) Mapping Configuration (re_gl_mapping: general ledger mapping per fee/account, per company)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-643,28,Expression of Interest (EOI) Deposit Tier Configuration (re_eoi_deposit_tier: deposit tiers by project/phase/type),جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-644,28,"Governance Controls (who can change each key, financial limit for escalation, audit trail, rollback)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-645,28,"Report: Configuration Change Log, Pending Tasks Aging, Impact Assessment Report.",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-646,28,"Automation: Auto task creation on workflow events, auto reminders, auto escalation on Service Level Agreement (SLA) breach.",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-647,28,"Integration with All Modules: configuration consumption, task linkage to records.",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-648,28,Workflow: Change Request → Classification → Impact Check → Owner Approval → Publish → Task Follow-up → Closure,جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-649,28,"6 Scheduled Jobs Matrix (EOI_Expire_Unpaid 1h, Payment_Pending_Reconcile 5m, Daily_Settlement 02:00, Pre_Launch_Reminders T-48/24/6, Broadcast_Retry 1m, PostAlloc_Booking_Deadline 15m)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-650,28,"Config Keys Registry (PaymentLinkExpiryMinutes=60, EOIUnpaidExpiryDays=7, ArrivalWindow=30/20, GraceMinutes=20, RowLockTimeoutSeconds=120, QRTokenTTLHours=48, OpenLeadsCap=40, Recycle_30d)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-651,28,"Role-Based Access Control (RBAC)/Row-Level Security (RLS)/Role & Permission Access Control (RPAC)/No Hard Delete Governance (Role-Based Access Control (RBAC), Row-Level Security (RLS) per role, Role & Permission Access Control (RPAC) field control, No Hard Delete, Multi-Factor Authentication (MFA), masking)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-28-652,28,"Unified Pending Actions States (Open → In Review → Returned → Approved → Closed/Canceled, with D2 evidence and R1 decision)",جديد,S28-List ↗,جديد — لم يُقيَّم
+REQ-29-653,29,"Module purpose: Broker self-registration, client registration, view contracted inventory, track requests, claim commission to bank transfer, with Client Interest Lock (CIL) client protection.",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-654,29,"Broker Self-Registration & Know-Your-Customer (KYC) (self register, Know-Your-Customer (KYC) documents upload, e-signature, account locked until Broker Relationship Manager (BRM) approval)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-655,29,"Broker Relationship Manager (BRM) Approval & Account Activation (Broker Relationship Manager (BRM) approval, category and commission linkage, activation notification)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-656,29,"Client Registration & Client Interest Lock (CIL) Protection Issuance (register client, issue Client Interest Lock (CIL) for 30 days, phone collision check, competing broker protection)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-657,29,"Broker Expression of Interest (EOI) Request via Portal (linked Expression of Interest (EOI) request, follow reservation, Client Interest Lock (CIL) expiry/extension handling)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-658,29,"Commission Claim to Bank Transfer (claim commission, net = gross minus tax, no transfer before entitlement and approval)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-659,29,"Broker Statement Review & Calculation Objection (review statement, object to calculation, re-calculation handling)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-660,29,"Broker Inventory View (view contracted available inventory, prices, availability)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-661,29,"Report: Broker Deals, Commission Statement, Client Interest Lock (CIL) Protection Log, Claim Status.",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-662,29,"Automation: Auto Client Interest Lock (CIL) issuance/expiry, auto commission calculation, auto notifications.",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-663,29,"Integration with CRM system Core, Finance & Bank: broker master, commission posting, bank transfer.",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-664,29,Workflow: Self-Registration → Know-Your-Customer (KYC) → Broker Relationship Manager (BRM) Approval → Activation → Client Registration → Client Interest Lock (CIL) → Expression of Interest (EOI) → Commission Claim → Bank Transfer,جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-665,29,"Dedup 180d E.164 & Authorized Inventory (Dedup_180d_E164, Dedup_180d_Passed, Authorized_Inventory_Filter, Authorized_Inventor, E_Signature_Gate)",جديد,S29-List ↗,جديد — لم يُقيَّم
+REQ-29-666,29,"Broker Claims automation improvement: link UW Contracts to UW Receipts so Commission Eligible indicator turns to Yes automatically once Collected Amount / Final Price >= 10%, generate Broker Claim PDF directly from system, and calculate Paid Commission and Remaining Commission automatically; Field-Level Security on approval fields (Manager Approval, Director Approval, Sales Approved, Finance Approval, Validate, Approve) restricted to authorized roles with automatic notifications (Email/In-App) when BPF stage changes",جديد,S29-List ↗,جديد — لم يُقيَّم

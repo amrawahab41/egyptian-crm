@@ -1,0 +1,2 @@
+/* Logical properties already used; this file for overrides */
+[dir="rtl"] .sidebar { border-inline-end:1px solid var(--border); border-inline-start:none; }

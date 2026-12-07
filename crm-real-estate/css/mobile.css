@@ -1,0 +1,7 @@
+@media (max-width:768px) {
+  .form-grid { grid-template-columns:1fr; }
+  .kpi-strip { overflow-x:auto; flex-wrap:nowrap; }
+  .toolbar { flex-direction:column; align-items:stretch; }
+  table.data { font-size:12px; }
+  table.data th, table.data td { padding:6px; }
+}
